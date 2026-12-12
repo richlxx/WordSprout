@@ -1,0 +1,63 @@
+# 单词小芽 WordSprout
+
+面向小学生的离线英语单词学习 Android 应用。每天学少量新词、按间隔重复复习，配合内置发音、手写检查，帮助孩子把单词记得更牢。
+
+## 截图
+
+| 今日任务 | 闪卡学习 |
+| :---: | :---: |
+| <img src="docs/screenshots/home.png" width="440" alt="今日任务"> | <img src="docs/screenshots/study.png" width="440" alt="闪卡学习"> |
+| **词库** | **手写检查** |
+| <img src="docs/screenshots/library.png" width="440" alt="词库"> | <img src="docs/screenshots/handwriting.png" width="440" alt="手写检查"> |
+
+## 功能
+
+- **闪卡看图记义**：正面显示表情/首字母与单词，点击翻面看中文释义，自动朗读。
+- **间隔重复**：Leitner 5 级盒模型，按 1/2/4/7/15/30 天安排复习；每日新词数量可选 5–15 个，记录连续打卡。
+- **完整词表**：外研版（三年级起点）3–6 年级共 8 册、982 个词条，含短语。
+- **内置离线发音**：911 条英式发音随包分发，不依赖系统 TTS；语速可在 50%–120% 间调整。个别缺失音频时自动回退系统 TTS。
+- **手写检查**：看中文在画板上写单词，本地做逐字母模板比对，给出对/错与首字母提示；可撤销、清空、看答案。完全离线，不需要联网或通用 OCR。
+- **完全离线**：无 `INTERNET` 权限、无广告，学习进度保存在本机 `SharedPreferences`。
+- **平板适配**：宽屏侧边导航 + 双栏布局，横竖屏均可用。
+
+## 技术栈
+
+- Kotlin 2.2.20，Jetpack Compose（BOM 2025.06.01），Material 3
+- Navigation Compose、Lifecycle ViewModel Compose
+- AGP 8.13.0 / Gradle 8.13 / JDK 17+，minSdk 26，targetSdk 36
+- 手写识别：栅格化 + 连通域聚类 + 字体骨架覆盖率匹配（无第三方模型）
+- 音频播放：`MediaPlayer` 直接读取 assets 中未压缩 MP3
+
+## 构建
+
+需要 JDK 17+ 与 Android SDK 36（Build-Tools 36.0.0）。`settings.gradle.kts` 已配置阿里云/腾讯 Maven 镜像，便于国内网络环境。
+
+```bash
+./gradlew assembleRelease
+```
+
+产物在 `app/build/outputs/apk/release/app-release.apk`。已构建版本见 [Releases](https://github.com/richlxx/WordSprout/releases)。
+
+## 发音与字体
+
+- 发音由 `edge-tts`（`en-GB-LibbyNeural`）预生成，存放在 `app/src/main/assets/audio/`，文件名为文本规范化后的 MD5。
+- 重新生成发音见 `tools/synthesize_audio.py`（依赖与用法写在脚本头部）。
+- 显示字体为 [Patrick Hand](https://github.com/google/fonts/tree/main/ofl/patrickhand)（SIL OFL），许可证随包附于 `app/src/main/assets/licenses/patrick_hand_OFL.txt`。
+
+## 项目结构
+
+```
+app/src/main/java/com/wordsprout/app/
+├── data/          词表模型、加载与进度存储
+├── audio/         内置发音播放（系统 TTS 兜底）
+├── handwriting/   离线字迹比对
+├── ui/            Compose 页面与主题
+├── viewmodel/     学习计划、记录与打卡
+└── MainActivity.kt
+```
+
+## 说明
+
+- 手写检查是“判断写的是不是这个单词”的模板比对，并非通用 OCR；字母分开书写、印刷体时效果最好，连笔潦草会降低准确率。
+- 词表整理自外研版教材，仅用于学习交流；公开分发或商用前请自行确认版权边界。
+- 预生成发音由 Microsoft Edge TTS 合成。
