@@ -30,7 +30,7 @@
 
 ## 构建
 
-需要 JDK 17+ 与 Android SDK 36（Build-Tools 36.0.0）。`settings.gradle.kts` 已配置阿里云/腾讯 Maven 镜像，便于国内网络环境。
+需要 JDK 17–23（推荐 21，Gradle 8.13 不支持 JDK 24+）与 Android SDK 36（Build-Tools 36.0.0）。`settings.gradle.kts` 已配置阿里云/腾讯 Maven 镜像，便于国内网络环境。
 
 ```bash
 ./gradlew assembleRelease
