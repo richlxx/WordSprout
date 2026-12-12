@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""预生成单词发音：edge-tts (en-GB-LibbyNeural) -> assets/audio/<md5>.mp3
+
+用法（项目根目录）:
+  uv venv .tools/tts/.venv
+  uv pip install --python .tools/tts/.venv/Scripts/python.exe edge-tts
+  .tools/tts/.venv/Scripts/python.exe tools/synthesize_audio.py
+"""
+import asyncio
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+import edge_tts
+
+ROOT = Path(__file__).resolve().parents[1]
+WORDS = ROOT / "app/src/main/assets/words.json"
+OUT = ROOT / "app/src/main/assets/audio"
+MANIFEST = ROOT / ".tools/tts/audio_manifest.json"
+VOICE = "en-GB-LibbyNeural"
+CONCURRENCY = 5
+RETRIES = 4
+
+
+def normalize(text: str) -> str:
+    return " ".join(text.strip().lower().split())
+
+
+def key_of(text: str) -> str:
+    return hashlib.md5(normalize(text).encode("utf-8")).hexdigest()
+
+
+def utterance(text: str) -> str:
+    sentence = text.strip()
+    if not sentence:
+        return sentence
+    sentence = sentence[0].upper() + sentence[1:]
+    if sentence[-1] not in ".!?…":
+        sentence += "."
+    return sentence
+
+
+async def synthesize(sem, text, stats):
+    dst = OUT / f"{key_of(text)}.mp3"
+    if dst.exists() and dst.stat().st_size > 2000:
+        stats["skip"] += 1
+        return
+    async with sem:
+        for attempt in range(1, RETRIES + 1):
+            try:
+                part = dst.with_suffix(".part")
+                with open(part, "wb") as f:
+                    async for chunk in edge_tts.Communicate(utterance(text), VOICE).stream():
+                        if chunk["type"] == "audio":
+                            f.write(chunk["data"])
+                if part.stat().st_size > 2000:
+                    os.replace(part, dst)
+                    stats["done"] += 1
+                else:
+                    raise RuntimeError("empty audio")
+                if (stats["done"] + stats["skip"]) % 25 == 0:
+                    print(f'progress {stats["done"] + stats["skip"]}/{stats["total"]}', flush=True)
+                return
+            except Exception as exc:
+                try:
+                    part.unlink(missing_ok=True)
+                except OSError:
+                    pass
+                if attempt == RETRIES:
+                    stats["failed"].append(text)
+                    print(f"FAIL {text}: {exc}", flush=True)
+                else:
+                    await asyncio.sleep(1.5 * attempt)
+
+
+async def main():
+    data = json.loads(WORDS.read_text(encoding="utf-8"))
+    texts = [w["w"] for book in data["books"] for w in book["words"]]
+    uniques = sorted(set(texts), key=lambda t: normalize(t))
+    OUT.mkdir(parents=True, exist_ok=True)
+    print(f"texts={len(texts)} unique={len(uniques)} voice={VOICE}", flush=True)
+
+    manifest = {}
+    for text in uniques:
+        manifest[key_of(text)] = text
+    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    sem = asyncio.Semaphore(CONCURRENCY)
+    stats = {"done": 0, "skip": 0, "failed": [], "total": len(uniques)}
+    await asyncio.gather(*(synthesize(sem, t, stats) for t in uniques))
+
+    files = list(OUT.glob("*.mp3"))
+    size = sum(f.stat().st_size for f in files)
+    print(
+        f"finished done={stats['done']} skip={stats['skip']} failed={len(stats['failed'])} "
+        f"files={len(files)} size={size/1024/1024:.1f}MB",
+        flush=True,
+    )
+    if stats["failed"]:
+        print("failed texts:", stats["failed"], flush=True)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
