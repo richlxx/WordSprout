@@ -2,6 +2,7 @@ package com.wordsprout.app.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,10 +44,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.wordsprout.app.R
 import com.wordsprout.app.data.Book
 import com.wordsprout.app.data.DialogueLine
 import com.wordsprout.app.data.SentenceModule
@@ -277,6 +281,7 @@ private fun DialogueBubble(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val firstLetter = line.speaker.firstOrNull()?.uppercase() ?: "A"
+    val avatar = speakerAvatar(line.speaker)
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = if (alignEnd) Alignment.End else Alignment.Start,
@@ -285,16 +290,25 @@ private fun DialogueBubble(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(horizontal = 10.dp),
         ) {
-            Box(
-                Modifier
-                    .size(16.dp)
-                    .clip(CircleShape)
-                    .background(if (alignEnd) LeafGreenLight else SunnyLight),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(firstLetter, fontSize = 9.sp, fontWeight = FontWeight.Bold, color = if (alignEnd) LeafGreenDark else SunnyInk)
+            if (avatar != null) {
+                Image(
+                    painter = painterResource(avatar),
+                    contentDescription = line.speaker,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(24.dp).clip(CircleShape),
+                )
+            } else {
+                Box(
+                    Modifier
+                        .size(18.dp)
+                        .clip(CircleShape)
+                        .background(if (alignEnd) LeafGreenLight else SunnyLight),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(firstLetter, fontSize = 9.sp, fontWeight = FontWeight.Bold, color = if (alignEnd) LeafGreenDark else SunnyInk)
+                }
             }
-            Spacer(Modifier.width(5.dp))
+            Spacer(Modifier.width(6.dp))
             Text(
                 if (done) "${line.speaker} · ✓" else line.speaker,
                 fontSize = 11.sp,
@@ -312,7 +326,7 @@ private fun DialogueBubble(
             Column(
                 Modifier.padding(
                     horizontal = if (active) 14.dp else 12.dp,
-                    vertical = if (active) 12.dp else 9.dp,
+                    vertical = if (active) 10.dp else 9.dp,
                 ),
                 content = content,
             )
@@ -394,7 +408,7 @@ private fun DialoguePractice(
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(24.dp))
                     .background(BubblePanel)
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 module.lines.forEachIndexed { i, item ->
@@ -436,20 +450,20 @@ private fun DialoguePractice(
                                     }
                                 }
                             }
-                            Spacer(Modifier.height(8.dp))
+                            Spacer(Modifier.height(6.dp))
                             Text(
                                 "点单词听发音；读熟后点「听整句」或直接跟读",
                                 fontSize = 11.sp,
                                 color = SoftGray,
                             )
-                            Spacer(Modifier.height(8.dp))
+                            Spacer(Modifier.height(6.dp))
                             Surface(color = Color(0xFFFDFBF4), shape = RoundedCornerShape(14.dp)) {
                                 Text(
                                     item.zh,
                                     fontSize = 15.sp,
                                     color = Ink,
                                     lineHeight = 23.sp,
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                                 )
                             }
                         }
@@ -538,6 +552,15 @@ private fun DialoguePractice(
             Spacer(Modifier.height(12.dp))
         }
     }
+}
+
+private fun speakerAvatar(speaker: String): Int? = when (speaker) {
+    "Sam" -> R.drawable.avatar_sam
+    "Amy" -> R.drawable.avatar_amy
+    "Lingling" -> R.drawable.avatar_lingling
+    "Daming" -> R.drawable.avatar_daming
+    "Ms Smart" -> R.drawable.avatar_ms_smart
+    else -> null
 }
 
 private data class WordToken(val display: String, val spoken: String)

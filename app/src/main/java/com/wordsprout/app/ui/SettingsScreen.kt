@@ -172,7 +172,7 @@ fun SettingsScreen(vm: AppViewModel) {
         Spacer(Modifier.height(14.dp))
 
         SectionCard("关于") {
-            Text("单词小芽 · 1.4.0", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Ink)
+            Text("单词小芽 · 1.4.1", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Ink)
             Spacer(Modifier.height(6.dp))
             Text(
                 "词表：外研版（三年级起点）3-6 年级\n对话：按各模块词汇编写的示范对话\n完全离线运行，无广告、无网络请求\n单词与对话发音已内置，手写检查在本地完成\n手写字体：Patrick Hand（OFL 许可）",
