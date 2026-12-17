@@ -44,14 +44,15 @@ data class AppProgress(
     val sentenceReads: Map<String, Int> = emptyMap(),
 )
 
-data class SentenceItem(
+data class DialogueLine(
+    val speaker: String,
     val en: String,
     val zh: String,
 )
 
 data class SentenceModule(
     val unit: String,
-    val sentences: List<SentenceItem>,
+    val lines: List<DialogueLine>,
 )
 
 data class SentenceBook(

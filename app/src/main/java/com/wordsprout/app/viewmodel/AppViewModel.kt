@@ -199,11 +199,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         )
     }
 
-    fun sentenceReads(bookId: String, unit: String, index: Int): Int =
-        progress.sentenceReads[sentenceKey(bookId, unit, index)] ?: 0
+    fun sentenceReads(bookId: String, unit: String, en: String): Int =
+        progress.sentenceReads[sentenceKey(bookId, unit, en)] ?: 0
 
-    fun recordSentenceRead(bookId: String, unit: String, index: Int): Int {
-        val key = sentenceKey(bookId, unit, index)
+    fun recordSentenceRead(bookId: String, unit: String, en: String): Int {
+        val key = sentenceKey(bookId, unit, en)
         val current = progress.sentenceReads[key] ?: 0
         val next = (current + 1).coerceAtMost(SENTENCE_REPEAT)
         if (next == current) return current
@@ -224,7 +224,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         return next
     }
 
-    private fun sentenceKey(bookId: String, unit: String, index: Int): String = "$bookId|$unit|$index"
+    private fun sentenceKey(bookId: String, unit: String, en: String): String =
+        "$bookId|$unit|${en.trim().lowercase(java.util.Locale.ROOT).hashCode()}"
 
     fun speak(text: String) = speaker.speak(text)
 

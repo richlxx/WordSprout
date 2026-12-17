@@ -92,7 +92,7 @@ private fun AppRoot(vm: AppViewModel) {
                         selected = route == "sentences",
                         onClick = { navigateTo(navController, "sentences") },
                         icon = { Text("💬", fontSize = 17.sp) },
-                        label = { Text("句型") },
+                        label = { Text("对话") },
                         colors = bottomItemColors(),
                     )
                     NavigationBarItem(
@@ -147,7 +147,7 @@ private fun AppRoot(vm: AppViewModel) {
                         selected = route == "sentences",
                         onClick = { navigateTo(navController, "sentences") },
                         icon = { Text("💬", fontSize = 20.sp) },
-                        label = { Text("句型", fontSize = 12.sp) },
+                        label = { Text("对话", fontSize = 12.sp) },
                         colors = railItemColors(),
                     )
                     NavigationRailItem(

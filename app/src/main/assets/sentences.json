@@ -1,443 +1,524 @@
 {
-  "version": 1,
+  "version": 2,
   "books": [
     {
       "id": "3a",
       "modules": [
-        {"unit": "Module 1", "sentences": [
-          {"en": "Hello! I'm Sam.", "zh": "你好！我是萨姆。"},
-          {"en": "How are you?", "zh": "你好吗？"},
-          {"en": "I'm fine, thank you.", "zh": "我很好，谢谢你。"}
+        {"unit": "Module 1", "lines": [
+          {"speaker": "Sam", "en": "Hello! I'm Sam.", "zh": "你好！我是萨姆。"},
+          {"speaker": "Amy", "en": "Hi, Sam! I'm Amy.", "zh": "嗨，萨姆！我是埃米。"},
+          {"speaker": "Sam", "en": "How are you?", "zh": "你好吗？"},
+          {"speaker": "Amy", "en": "I'm fine, thank you.", "zh": "我很好，谢谢你。"}
         ]},
-        {"unit": "Module 2", "sentences": [
-          {"en": "What's your name, please?", "zh": "请问你叫什么名字？"},
-          {"en": "Good afternoon, Mr Li.", "zh": "下午好，李老师。"},
-          {"en": "I'm a boy.", "zh": "我是一个男孩。"}
+        {"unit": "Module 2", "lines": [
+          {"speaker": "Ms Smart", "en": "Good afternoon. What's your name, please?", "zh": "下午好。请问你叫什么名字？"},
+          {"speaker": "Amy", "en": "Good afternoon. I'm Amy.", "zh": "下午好。我是埃米。"},
+          {"speaker": "Ms Smart", "en": "And your name?", "zh": "那你呢？"},
+          {"speaker": "Sam", "en": "I'm Sam.", "zh": "我是萨姆。"}
         ]},
-        {"unit": "Module 3", "sentences": [
-          {"en": "Point to the door.", "zh": "指向门。"},
-          {"en": "Stand up, please.", "zh": "请站起来。"},
-          {"en": "Sit down, please.", "zh": "请坐下。"}
+        {"unit": "Module 3", "lines": [
+          {"speaker": "Ms Smart", "en": "Point to the door, Daming.", "zh": "大明，指向门。"},
+          {"speaker": "Daming", "en": "OK.", "zh": "好的。"},
+          {"speaker": "Ms Smart", "en": "Stand up, please.", "zh": "请站起来。"},
+          {"speaker": "Lingling", "en": "Sit down, please, Daming.", "zh": "大明，请坐下。"}
         ]},
-        {"unit": "Module 4", "sentences": [
-          {"en": "Look! It's a red cap.", "zh": "看！它是一顶红色的帽子。"},
-          {"en": "My cat is black.", "zh": "我的猫是黑色的。"},
-          {"en": "It's a green chameleon now.", "zh": "它现在是一只绿色的变色龙。"}
+        {"unit": "Module 4", "lines": [
+          {"speaker": "Sam", "en": "Look! It's a red cap.", "zh": "看！它是一顶红色的帽子。"},
+          {"speaker": "Amy", "en": "No, it's a blue cap.", "zh": "不，它是一顶蓝色的帽子。"},
+          {"speaker": "Sam", "en": "Oh! It's a chameleon!", "zh": "哦！它是一只变色龙！"},
+          {"speaker": "Amy", "en": "Now it's green.", "zh": "现在它是绿色的了。"}
         ]},
-        {"unit": "Module 5", "sentences": [
-          {"en": "How many pandas?", "zh": "有多少只熊猫？"},
-          {"en": "One, two, three, four, five.", "zh": "一、二、三、四、五。"},
-          {"en": "How many boys and girls?", "zh": "有多少个男孩和女孩？"}
+        {"unit": "Module 5", "lines": [
+          {"speaker": "Amy", "en": "How many pandas?", "zh": "有多少只熊猫？"},
+          {"speaker": "Sam", "en": "One, two, three. Three pandas.", "zh": "一、二、三。三只熊猫。"},
+          {"speaker": "Amy", "en": "How many boys and girls?", "zh": "有多少个男孩和女孩？"},
+          {"speaker": "Sam", "en": "Let's count! One, two... twelve.", "zh": "我们数一数！一、二……十二。"}
         ]},
-        {"unit": "Module 6", "sentences": [
-          {"en": "Happy birthday!", "zh": "生日快乐！"},
-          {"en": "This is your present.", "zh": "这是你的礼物。"},
-          {"en": "How old are you? I'm nine.", "zh": "你多大了？我九岁。"}
+        {"unit": "Module 6", "lines": [
+          {"speaker": "Amy", "en": "Happy birthday, Sam!", "zh": "生日快乐，萨姆！"},
+          {"speaker": "Sam", "en": "Thank you, Amy.", "zh": "谢谢你，埃米。"},
+          {"speaker": "Amy", "en": "This is your present.", "zh": "这是你的礼物。"},
+          {"speaker": "Sam", "en": "Wow! A pencil! Thank you.", "zh": "哇！一支铅笔！谢谢你。"}
         ]},
-        {"unit": "Module 7", "sentences": [
-          {"en": "This is my school.", "zh": "这是我的学校。"},
-          {"en": "That is my English teacher.", "zh": "那是我的英语老师。"},
-          {"en": "Say it again, please.", "zh": "请再说一遍。"}
+        {"unit": "Module 7", "lines": [
+          {"speaker": "Amy", "en": "This is my school.", "zh": "这是我的学校。"},
+          {"speaker": "Sam", "en": "Wow, it's big!", "zh": "哇，它真大！"},
+          {"speaker": "Amy", "en": "That is my English teacher.", "zh": "那是我的英语老师。"},
+          {"speaker": "Sam", "en": "Let's say hello to her.", "zh": "我们去向她问好吧。"}
         ]},
-        {"unit": "Module 8", "sentences": [
-          {"en": "Where is my new kite?", "zh": "我的新风筝在哪里？"},
-          {"en": "It's not in the bag.", "zh": "它不在包里。"},
-          {"en": "I don't know.", "zh": "我不知道。"}
+        {"unit": "Module 8", "lines": [
+          {"speaker": "Sam", "en": "Where is my new kite?", "zh": "我的新风筝在哪里？"},
+          {"speaker": "Amy", "en": "Is it in the bag?", "zh": "它在包里吗？"},
+          {"speaker": "Sam", "en": "No, it's not in the bag.", "zh": "不，它不在包里。"},
+          {"speaker": "Amy", "en": "Look! It's under the desk.", "zh": "看！它在书桌下面。"}
         ]},
-        {"unit": "Module 9", "sentences": [
-          {"en": "This is my mother. She is a nurse.", "zh": "这是我的妈妈。她是一名护士。"},
-          {"en": "He is my father. He is a driver.", "zh": "他是我爸爸。他是一名司机。"},
-          {"en": "That is my grandpa. He is a farmer.", "zh": "那是我的爷爷。他是一位农民。"}
+        {"unit": "Module 9", "lines": [
+          {"speaker": "Amy", "en": "This is my mother. She is a nurse.", "zh": "这是我的妈妈。她是一名护士。"},
+          {"speaker": "Sam", "en": "What about your father?", "zh": "你爸爸呢？"},
+          {"speaker": "Amy", "en": "He is a driver.", "zh": "他是一名司机。"},
+          {"speaker": "Sam", "en": "And your grandpa?", "zh": "那你爷爷呢？"},
+          {"speaker": "Amy", "en": "He is a farmer.", "zh": "他是一位农民。"}
         ]},
-        {"unit": "Module 10", "sentences": [
-          {"en": "This is his head.", "zh": "这是他的头。"},
-          {"en": "This is her eye and ear.", "zh": "这是她的眼睛和耳朵。"},
-          {"en": "This is my hand.", "zh": "这是我的手。"}
+        {"unit": "Module 10", "lines": [
+          {"speaker": "Amy", "en": "This is his head.", "zh": "这是他的头。"},
+          {"speaker": "Sam", "en": "This is his hand.", "zh": "这是他的手。"},
+          {"speaker": "Amy", "en": "Point to her nose.", "zh": "指向她的鼻子。"},
+          {"speaker": "Sam", "en": "OK. Nose!", "zh": "好的。鼻子！"}
         ]}
       ]
     },
     {
       "id": "3b",
       "modules": [
-        {"unit": "Module 1", "sentences": [
-          {"en": "What's your favourite colour?", "zh": "你最喜欢的颜色是什么？"},
-          {"en": "My favourite colour is blue.", "zh": "我最喜欢的颜色是蓝色。"},
-          {"en": "This is my favourite song.", "zh": "这是我最喜欢的歌。"}
+        {"unit": "Module 1", "lines": [
+          {"speaker": "Sam", "en": "What's your favourite colour?", "zh": "你最喜欢的颜色是什么？"},
+          {"speaker": "Amy", "en": "My favourite colour is blue.", "zh": "我最喜欢的颜色是蓝色。"},
+          {"speaker": "Sam", "en": "This is my favourite song.", "zh": "这是我最喜欢的歌。"},
+          {"speaker": "Amy", "en": "Let's listen to the song.", "zh": "我们来听这首歌吧。"}
         ]},
-        {"unit": "Module 2", "sentences": [
-          {"en": "Look at the monkeys. They are small and thin.", "zh": "看那些猴子。它们又小又瘦。"},
-          {"en": "The elephant is big and tall.", "zh": "大象又大又高。"},
-          {"en": "The tiger is big and fat.", "zh": "老虎又大又胖。"}
+        {"unit": "Module 2", "lines": [
+          {"speaker": "Amy", "en": "Look at the monkeys. They are small and thin.", "zh": "看那些猴子。它们又小又瘦。"},
+          {"speaker": "Sam", "en": "The elephant is big and tall.", "zh": "大象又大又高。"},
+          {"speaker": "Amy", "en": "I like the tiger. It is big and fat.", "zh": "我喜欢老虎。它又大又胖。"},
+          {"speaker": "Sam", "en": "And the lion is big too.", "zh": "狮子也很大。"}
         ]},
-        {"unit": "Module 3", "sentences": [
-          {"en": "I like football.", "zh": "我喜欢足球。"},
-          {"en": "I like basketball and table tennis, too.", "zh": "我也喜欢篮球和乒乓球。"},
-          {"en": "I can ride a bike.", "zh": "我会骑自行车。"}
+        {"unit": "Module 3", "lines": [
+          {"speaker": "Sam", "en": "I like football.", "zh": "我喜欢足球。"},
+          {"speaker": "Amy", "en": "I like basketball and table tennis, too.", "zh": "我也喜欢篮球和乒乓球。"},
+          {"speaker": "Sam", "en": "Can you ride a bike?", "zh": "你会骑自行车吗？"},
+          {"speaker": "Amy", "en": "Yes, I can. I can swim, too.", "zh": "是的，我会。我也会游泳。"}
         ]},
-        {"unit": "Module 4", "sentences": [
-          {"en": "I like rice and meat.", "zh": "我喜欢米饭和肉。"},
-          {"en": "Mum doesn't like milk.", "zh": "妈妈不喜欢牛奶。"},
-          {"en": "Pass me an apple, please.", "zh": "请递给我一个苹果。"}
+        {"unit": "Module 4", "lines": [
+          {"speaker": "Amy", "en": "I like rice and meat.", "zh": "我喜欢米饭和肉。"},
+          {"speaker": "Sam", "en": "Mum doesn't like milk.", "zh": "妈妈不喜欢牛奶。"},
+          {"speaker": "Amy", "en": "Pass me an apple, please.", "zh": "请递给我一个苹果。"},
+          {"speaker": "Sam", "en": "Here you are.", "zh": "给你。"}
         ]},
-        {"unit": "Module 5", "sentences": [
-          {"en": "Dad goes to work on Monday.", "zh": "爸爸星期一去上班。"},
-          {"en": "I play with my friend on Saturday.", "zh": "星期六我和朋友一起玩。"},
-          {"en": "Who's that? She's on the phone.", "zh": "那是谁？她在打电话。"}
+        {"unit": "Module 5", "lines": [
+          {"speaker": "Amy", "en": "Dad goes to work on Monday.", "zh": "爸爸星期一去上班。"},
+          {"speaker": "Sam", "en": "I play with my friend on Saturday.", "zh": "星期六我和朋友一起玩。"},
+          {"speaker": "Amy", "en": "Who's that?", "zh": "那是谁？"},
+          {"speaker": "Sam", "en": "She's on the phone.", "zh": "她在打电话。"}
         ]},
-        {"unit": "Module 6", "sentences": [
-          {"en": "Today is Sunday.", "zh": "今天是星期日。"},
-          {"en": "We have Chinese, maths and PE.", "zh": "我们有语文、数学和体育课。"},
-          {"en": "I watch TV and go swimming on Sunday.", "zh": "星期日我看电视、去游泳。"}
+        {"unit": "Module 6", "lines": [
+          {"speaker": "Amy", "en": "What day is it today?", "zh": "今天星期几？"},
+          {"speaker": "Sam", "en": "Today is Sunday.", "zh": "今天是星期日。"},
+          {"speaker": "Amy", "en": "On Sunday, I watch TV and go swimming.", "zh": "星期日我看电视、去游泳。"},
+          {"speaker": "Sam", "en": "I like Sunday!", "zh": "我喜欢星期日！"}
         ]},
-        {"unit": "Module 7", "sentences": [
-          {"en": "Spring is warm and sunny.", "zh": "春天温暖又晴朗。"},
-          {"en": "Summer is hot.", "zh": "夏天很热。"},
-          {"en": "In winter, it's cold. We go skating.", "zh": "冬天很冷。我们去滑冰。"}
+        {"unit": "Module 7", "lines": [
+          {"speaker": "Sam", "en": "Spring is warm and sunny.", "zh": "春天温暖又晴朗。"},
+          {"speaker": "Amy", "en": "Summer is hot.", "zh": "夏天很热。"},
+          {"speaker": "Sam", "en": "What's your favourite season?", "zh": "你最喜欢哪个季节？"},
+          {"speaker": "Amy", "en": "Winter! In winter, it's cold. We go skating.", "zh": "冬天！冬天很冷。我们去滑冰。"}
         ]},
-        {"unit": "Module 8", "sentences": [
-          {"en": "The toy is in the box.", "zh": "玩具在盒子里。"},
-          {"en": "The cat is behind the tree.", "zh": "猫在树后面。"},
-          {"en": "We walk in the park.", "zh": "我们在公园里散步。"}
+        {"unit": "Module 8", "lines": [
+          {"speaker": "Amy", "en": "The toy is in the box.", "zh": "玩具在盒子里。"},
+          {"speaker": "Sam", "en": "The cat is behind the tree.", "zh": "猫在树后面。"},
+          {"speaker": "Amy", "en": "Let's go fishing at the lake.", "zh": "我们去湖边钓鱼吧。"},
+          {"speaker": "Sam", "en": "OK. We can walk in the park, too.", "zh": "好的。我们还可以在公园里散步。"}
         ]},
-        {"unit": "Module 9", "sentences": [
-          {"en": "I have got a new coat.", "zh": "我有一件新外套。"},
-          {"en": "She has got a red dress.", "zh": "她有一条红裙子。"},
-          {"en": "We go to school by bus.", "zh": "我们乘公共汽车去上学。"}
+        {"unit": "Module 9", "lines": [
+          {"speaker": "Amy", "en": "I have got a new coat.", "zh": "我有一件新外套。"},
+          {"speaker": "Sam", "en": "I have got a new T-shirt.", "zh": "我有一件新 T 恤衫。"},
+          {"speaker": "Amy", "en": "We go to school by bus.", "zh": "我们乘公共汽车去上学。"},
+          {"speaker": "Sam", "en": "Yes, and we go to the park by car.", "zh": "是的，我们坐小汽车去公园。"}
         ]},
-        {"unit": "Module 10", "sentences": [
-          {"en": "It's cold. Put on your hat.", "zh": "天冷了。戴上你的帽子。"},
-          {"en": "Let's put on our clothes.", "zh": "让我们穿上衣服吧。"},
-          {"en": "Come back, please.", "zh": "请回来。"}
+        {"unit": "Module 10", "lines": [
+          {"speaker": "Sam", "en": "It's cold. Put on your hat.", "zh": "天冷了。戴上你的帽子。"},
+          {"speaker": "Amy", "en": "Let's put on our clothes.", "zh": "让我们穿上衣服吧。"},
+          {"speaker": "Sam", "en": "Open the door, please.", "zh": "请打开门。"},
+          {"speaker": "Amy", "en": "OK, let's go!", "zh": "好的，我们走吧！"}
         ]}
       ]
     },
     {
       "id": "4a",
       "modules": [
-        {"unit": "Module 1", "sentences": [
-          {"en": "Excuse me, where is the cinema?", "zh": "打扰一下，电影院在哪里？"},
-          {"en": "Go straight on and turn left.", "zh": "直走，然后向左转。"},
-          {"en": "It's next to the supermarket.", "zh": "它在超市旁边。"}
+        {"unit": "Module 1", "lines": [
+          {"speaker": "Sam", "en": "Excuse me. Where is the cinema?", "zh": "打扰一下。电影院在哪里？"},
+          {"speaker": "Amy", "en": "Go straight on and turn left.", "zh": "直走，然后向左转。"},
+          {"speaker": "Sam", "en": "Is it next to the supermarket?", "zh": "它在超市旁边吗？"},
+          {"speaker": "Amy", "en": "Yes, it is. It's beside the station.", "zh": "是的。它在车站旁边。"}
         ]},
-        {"unit": "Module 2", "sentences": [
-          {"en": "We take pictures of the children.", "zh": "我们给孩子们拍照。"},
-          {"en": "These are pictures of China.", "zh": "这些是中国的照片。"},
-          {"en": "Listen to me, please.", "zh": "请听我说。"}
+        {"unit": "Module 2", "lines": [
+          {"speaker": "Amy", "en": "We take pictures of the children.", "zh": "我们给孩子们拍照。"},
+          {"speaker": "Sam", "en": "These are pictures of China.", "zh": "这些是中国的照片。"},
+          {"speaker": "Amy", "en": "Look! The children are reading.", "zh": "看！孩子们正在读书。"},
+          {"speaker": "Sam", "en": "Listen! They are talking to the teacher.", "zh": "听！他们正在和老师交谈。"}
         ]},
-        {"unit": "Module 3", "sentences": [
-          {"en": "Look! I can see lots of interesting things.", "zh": "看！我能看到许多有趣的东西。"},
-          {"en": "The men are rowing a dragon boat.", "zh": "男人们正在划龙舟。"},
-          {"en": "They are playing chess under the tree.", "zh": "他们正在树下下棋。"}
+        {"unit": "Module 3", "lines": [
+          {"speaker": "Sam", "en": "Look! I can see lots of interesting things.", "zh": "看！我能看到许多有趣的东西。"},
+          {"speaker": "Amy", "en": "The men are rowing a dragon boat.", "zh": "男人们正在划龙舟。"},
+          {"speaker": "Sam", "en": "The boys are playing chess under the tree.", "zh": "男孩们正在树下下棋。"},
+          {"speaker": "Amy", "en": "I'm hungry. Let's drink some soy milk.", "zh": "我饿了。我们喝点豆浆吧。"}
         ]},
-        {"unit": "Module 4", "sentences": [
-          {"en": "I want some juice.", "zh": "我想要一些果汁。"},
-          {"en": "How much is the juice?", "zh": "果汁多少钱？"},
-          {"en": "Let's make dumplings.", "zh": "让我们包饺子吧。"}
+        {"unit": "Module 4", "lines": [
+          {"speaker": "Amy", "en": "I want some juice.", "zh": "我想要一些果汁。"},
+          {"speaker": "Sam", "en": "How much is the juice?", "zh": "果汁多少钱？"},
+          {"speaker": "Amy", "en": "Let's make dumplings.", "zh": "让我们包饺子吧。"},
+          {"speaker": "Sam", "en": "Good idea!", "zh": "好主意！"}
         ]},
-        {"unit": "Module 5", "sentences": [
-          {"en": "The boy can run fast.", "zh": "这个男孩能跑得很快。"},
-          {"en": "The kite is high in the sky.", "zh": "风筝高高地在天空中。"},
-          {"en": "I'm the winner!", "zh": "我是获胜者！"}
+        {"unit": "Module 5", "lines": [
+          {"speaker": "Sam", "en": "The boy can run fast.", "zh": "这个男孩能跑得很快。"},
+          {"speaker": "Amy", "en": "The kite is high in the sky.", "zh": "风筝高高地在天空中。"},
+          {"speaker": "Sam", "en": "I'm the winner!", "zh": "我是获胜者！"},
+          {"speaker": "Amy", "en": "You are strong!", "zh": "你真强壮！"}
         ]},
-        {"unit": "Module 6", "sentences": [
-          {"en": "It's dark. Turn on the light.", "zh": "天黑了。打开灯。"},
-          {"en": "Can I have some sweets, please? Sorry, you can't.", "zh": "请给我一些糖果好吗？对不起，不行。"},
-          {"en": "Trick or treat!", "zh": "不给糖就捣蛋！"}
+        {"unit": "Module 6", "lines": [
+          {"speaker": "Sam", "en": "It's dark. Turn on the light.", "zh": "天黑了。打开灯。"},
+          {"speaker": "Amy", "en": "Can I have some sweets, please?", "zh": "请给我一些糖果好吗？"},
+          {"speaker": "Sam", "en": "Sorry, you can't.", "zh": "对不起，不行。"},
+          {"speaker": "Amy", "en": "Trick or treat!", "zh": "不给糖就捣蛋！"}
         ]},
-        {"unit": "Module 7", "sentences": [
-          {"en": "There is a horse under the tree.", "zh": "树下有一匹马。"},
-          {"en": "There are lots of sheep on the hill.", "zh": "山坡上有很多羊。"},
-          {"en": "Have a look! The fruit is nice.", "zh": "看一看！水果很新鲜。"}
+        {"unit": "Module 7", "lines": [
+          {"speaker": "Amy", "en": "There is a horse under the tree.", "zh": "树下有一匹马。"},
+          {"speaker": "Sam", "en": "There are lots of sheep on the hill.", "zh": "山坡上有很多羊。"},
+          {"speaker": "Amy", "en": "Have a look! The fruit is nice.", "zh": "看一看！水果很新鲜。"},
+          {"speaker": "Sam", "en": "And there are pigs and chickens, too.", "zh": "还有猪和鸡呢。"}
         ]},
-        {"unit": "Module 8", "sentences": [
-          {"en": "I'm from China.", "zh": "我来自中国。"},
-          {"en": "I get up at six o'clock.", "zh": "我六点起床。"},
-          {"en": "I will visit the sea tomorrow.", "zh": "明天我将去看大海。"}
+        {"unit": "Module 8", "lines": [
+          {"speaker": "Sam", "en": "I'm from China.", "zh": "我来自中国。"},
+          {"speaker": "Amy", "en": "I get up at six o'clock.", "zh": "我六点起床。"},
+          {"speaker": "Sam", "en": "I will visit the sea tomorrow.", "zh": "明天我将去看大海。"},
+          {"speaker": "Amy", "en": "Hooray! Don't forget your swimsuit.", "zh": "好哇！别忘了你的游泳衣。"}
         ]},
-        {"unit": "Module 9", "sentences": [
-          {"en": "It's Sports Day today.", "zh": "今天是运动日。"},
-          {"en": "Good luck! Come on!", "zh": "祝你好运！加油！"},
-          {"en": "How about the high jump?", "zh": "跳高怎么样？"}
+        {"unit": "Module 9", "lines": [
+          {"speaker": "Sam", "en": "It's Sports Day today.", "zh": "今天是运动日。"},
+          {"speaker": "Amy", "en": "Good luck! Come on!", "zh": "祝你好运！加油！"},
+          {"speaker": "Sam", "en": "How about the high jump?", "zh": "跳高怎么样？"},
+          {"speaker": "Amy", "en": "I will win!", "zh": "我会赢的！"}
         ]},
-        {"unit": "Module 10", "sentences": [
-          {"en": "Merry Christmas!", "zh": "圣诞快乐！"},
-          {"en": "We have a big dinner on the Spring Festival.", "zh": "春节我们吃一顿丰盛的晚餐。"},
-          {"en": "I see. The Spring Festival is a Chinese festival.", "zh": "我明白了。春节是中国的节日。"}
+        {"unit": "Module 10", "lines": [
+          {"speaker": "Sam", "en": "Merry Christmas, Amy!", "zh": "圣诞快乐，埃米！"},
+          {"speaker": "Amy", "en": "Thank you, Sam!", "zh": "谢谢你，萨姆！"},
+          {"speaker": "Sam", "en": "We have a big dinner on the Spring Festival.", "zh": "春节我们吃一顿丰盛的晚餐。"},
+          {"speaker": "Amy", "en": "I see. It's a Chinese festival.", "zh": "我明白了。它是中国的节日。"}
         ]}
       ]
     },
     {
       "id": "4b",
       "modules": [
-        {"unit": "Module 1", "sentences": [
-          {"en": "This is my little sister. She is cute.", "zh": "这是我的小妹妹。她很可爱。"},
-          {"en": "My uncle is nice and clever.", "zh": "我叔叔友好又聪明。"},
-          {"en": "My brother is very naughty.", "zh": "我弟弟很淘气。"}
+        {"unit": "Module 1", "lines": [
+          {"speaker": "Amy", "en": "This is my little sister. She is cute.", "zh": "这是我的小妹妹。她很可爱。"},
+          {"speaker": "Sam", "en": "My uncle is nice and clever.", "zh": "我叔叔友好又聪明。"},
+          {"speaker": "Amy", "en": "My brother is very naughty.", "zh": "我弟弟很淘气。"},
+          {"speaker": "Sam", "en": "And my aunt is a bit shy.", "zh": "我姑姑有点害羞。"}
         ]},
-        {"unit": "Module 2", "sentences": [
-          {"en": "This is a beautiful city.", "zh": "这是一座美丽的城市。"},
-          {"en": "Whose ship is this?", "zh": "这是谁的船？"},
-          {"en": "It's a famous old city.", "zh": "这是一座著名的古城。"}
+        {"unit": "Module 2", "lines": [
+          {"speaker": "Sam", "en": "This is a beautiful city.", "zh": "这是一座美丽的城市。"},
+          {"speaker": "Amy", "en": "Whose ship is this?", "zh": "这是谁的船？"},
+          {"speaker": "Sam", "en": "It's my ship. It's from an old city.", "zh": "这是我的船。它来自一座古城。"},
+          {"speaker": "Amy", "en": "The city is famous!", "zh": "这座城市真有名！"}
         ]},
-        {"unit": "Module 3", "sentences": [
-          {"en": "One day, robots will do everything.", "zh": "有一天，机器人将会做所有事情。"},
-          {"en": "They will do the housework.", "zh": "它们将会做家务。"},
-          {"en": "Our robot won't do our homework.", "zh": "我们的机器人不会做我们的作业。"}
+        {"unit": "Module 3", "lines": [
+          {"speaker": "Sam", "en": "One day, robots will do everything.", "zh": "有一天，机器人将会做所有事情。"},
+          {"speaker": "Amy", "en": "They will do the housework.", "zh": "它们将会做家务。"},
+          {"speaker": "Sam", "en": "Our robot won't do our homework.", "zh": "我们的机器人不会做我们的作业。"},
+          {"speaker": "Amy", "en": "We will have a holiday next week!", "zh": "我们下周将有一个假期！"}
         ]},
-        {"unit": "Module 4", "sentences": [
-          {"en": "What's the weather like? It's cloudy.", "zh": "天气怎么样？多云。"},
-          {"en": "Why not fly a kite?", "zh": "为什么不放风筝呢？"},
-          {"en": "Because it's a nice day.", "zh": "因为天气很好。"}
+        {"unit": "Module 4", "lines": [
+          {"speaker": "Amy", "en": "What's the weather like today?", "zh": "今天天气怎么样？"},
+          {"speaker": "Sam", "en": "It's cloudy.", "zh": "多云。"},
+          {"speaker": "Amy", "en": "Let's have a picnic.", "zh": "我们去野餐吧。"},
+          {"speaker": "Sam", "en": "Why not? It's a nice day.", "zh": "为什么不呢？天气很好。"}
         ]},
-        {"unit": "Module 5", "sentences": [
-          {"en": "I was two then.", "zh": "那时我两岁。"},
-          {"en": "My grandparents were young.", "zh": "我的祖父母那时很年轻。"},
-          {"en": "Her hair is long now, but it was short then.", "zh": "她的头发现在很长，但那时很短。"}
+        {"unit": "Module 5", "lines": [
+          {"speaker": "Amy", "en": "I was two then.", "zh": "那时我两岁。"},
+          {"speaker": "Sam", "en": "My grandparents were young.", "zh": "我的祖父母那时很年轻。"},
+          {"speaker": "Amy", "en": "Her hair is long now, but it was short then.", "zh": "她的头发现在很长，但那时很短。"},
+          {"speaker": "Sam", "en": "Look at this old picture!", "zh": "看这张老照片！"}
         ]},
-        {"unit": "Module 6", "sentences": [
-          {"en": "Were you at home yesterday? No, I was out.", "zh": "你昨天在家吗？不，我出去了。"},
-          {"en": "I wasn't at school yesterday.", "zh": "我昨天没去上学。"},
-          {"en": "He was in a village yesterday.", "zh": "他昨天在一个村子里。"}
+        {"unit": "Module 6", "lines": [
+          {"speaker": "Sam", "en": "Were you at home yesterday?", "zh": "你昨天在家吗？"},
+          {"speaker": "Amy", "en": "No, I was out.", "zh": "不，我出去了。"},
+          {"speaker": "Sam", "en": "I wasn't at school yesterday.", "zh": "我昨天没去上学。"},
+          {"speaker": "Amy", "en": "My grandpa was in a village yesterday.", "zh": "我爷爷昨天在一个村子里。"}
         ]},
-        {"unit": "Module 7", "sentences": [
-          {"en": "What about the computer?", "zh": "电脑怎么样？"},
-          {"en": "He didn't wash his face.", "zh": "他没洗脸。"},
-          {"en": "Yesterday I cooked noodles. It was really nice.", "zh": "昨天我煮了面条。真的很好吃。"}
+        {"unit": "Module 7", "lines": [
+          {"speaker": "Amy", "en": "What about the computer?", "zh": "电脑怎么样？"},
+          {"speaker": "Sam", "en": "I washed my face and cooked noodles.", "zh": "我洗了脸，还煮了面条。"},
+          {"speaker": "Amy", "en": "Really? Was it nice?", "zh": "真的吗？好吃吗？"},
+          {"speaker": "Sam", "en": "Yes, it was really nice!", "zh": "是的，真的很好吃！"}
         ]},
-        {"unit": "Module 8", "sentences": [
-          {"en": "We went there by bus and had a good time.", "zh": "我们坐公共汽车去那里，玩得很开心。"},
-          {"en": "She sang beautifully.", "zh": "她唱得很动听。"},
-          {"en": "We saw a football game last Sunday.", "zh": "上周日我们看了一场足球赛。"}
+        {"unit": "Module 8", "lines": [
+          {"speaker": "Sam", "en": "We went there by bus and had a good time.", "zh": "我们坐公共汽车去那里，玩得很开心。"},
+          {"speaker": "Amy", "en": "She sang beautifully.", "zh": "她唱得很动听。"},
+          {"speaker": "Sam", "en": "We saw a football game last Sunday.", "zh": "上周日我们看了一场足球赛。"},
+          {"speaker": "Amy", "en": "It was fun! Let's go again.", "zh": "太有趣了！我们再去吧。"}
         ]},
-        {"unit": "Module 9", "sentences": [
-          {"en": "Dear Mum, I'm on holiday in Beijing.", "zh": "亲爱的妈妈，我在北京度假。"},
-          {"en": "This postcard is from my cousin.", "zh": "这张明信片是我表姐寄来的。"},
-          {"en": "Welcome to the pop concert!", "zh": "欢迎来到流行音乐会！"}
+        {"unit": "Module 9", "lines": [
+          {"speaker": "Amy", "en": "Dear Mum, I'm on holiday in Beijing.", "zh": "亲爱的妈妈，我在北京度假。"},
+          {"speaker": "Sam", "en": "This postcard is from my cousin.", "zh": "这张明信片是我表姐寄来的。"},
+          {"speaker": "Amy", "en": "Welcome to the pop concert!", "zh": "欢迎来到流行音乐会！"},
+          {"speaker": "Sam", "en": "Let's go to the concert!", "zh": "我们去听音乐会吧！"}
         ]},
-        {"unit": "Module 10", "sentences": [
-          {"en": "What happened to you?", "zh": "你怎么了？"},
-          {"en": "He fell off his bike.", "zh": "他从自行车上摔了下来。"},
-          {"en": "I'm thirsty.", "zh": "我渴了。"}
+        {"unit": "Module 10", "lines": [
+          {"speaker": "Amy", "en": "What happened to you, Sam?", "zh": "萨姆，你怎么了？"},
+          {"speaker": "Sam", "en": "I fell off my bike.", "zh": "我从自行车上摔了下来。"},
+          {"speaker": "Amy", "en": "Oh no! Are you thirsty?", "zh": "啊，不！你渴吗？"},
+          {"speaker": "Sam", "en": "Yes, I'm thirsty.", "zh": "是的，我渴了。"}
         ]}
       ]
     },
     {
       "id": "5a",
       "modules": [
-        {"unit": "Module 1", "sentences": [
-          {"en": "Hurry up! The bus is coming.", "zh": "快点！公共汽车来了。"},
-          {"en": "I dropped my ice cream on the ground.", "zh": "我把冰激凌掉在地上了。"},
-          {"en": "Wait for us!", "zh": "等等我们！"}
+        {"unit": "Module 1", "lines": [
+          {"speaker": "Sam", "en": "Hurry up! The bus is coming.", "zh": "快点！公共汽车来了。"},
+          {"speaker": "Amy", "en": "I dropped my ice cream on the ground.", "zh": "我把冰激凌掉在地上了。"},
+          {"speaker": "Sam", "en": "Wait for us!", "zh": "等等我们！"},
+          {"speaker": "Amy", "en": "OK, let's go.", "zh": "好的，我们走吧。"}
         ]},
-        {"unit": "Module 2", "sentences": [
-          {"en": "I need half a kilo of cheese.", "zh": "我需要半公斤奶酪。"},
-          {"en": "I lost my list.", "zh": "我把清单丢了。"},
-          {"en": "I can use the phone over there.", "zh": "我可以用那边的电话。"}
+        {"unit": "Module 2", "lines": [
+          {"speaker": "Amy", "en": "I need half a kilo of cheese.", "zh": "我需要半公斤奶酪。"},
+          {"speaker": "Sam", "en": "I lost my list.", "zh": "我把清单丢了。"},
+          {"speaker": "Amy", "en": "I can use the phone over there.", "zh": "我可以用那边的电话。"},
+          {"speaker": "Sam", "en": "Good idea. Let's go.", "zh": "好主意。我们走吧。"}
         ]},
-        {"unit": "Module 3", "sentences": [
-          {"en": "How did you go to the museum?", "zh": "你怎么去博物馆的？"},
-          {"en": "We took a trip along the river.", "zh": "我们沿着河旅行。"},
-          {"en": "It took us an hour to arrive at the mountain.", "zh": "我们花了一个小时到达山上。"}
+        {"unit": "Module 3", "lines": [
+          {"speaker": "Sam", "en": "How did you go to the museum?", "zh": "你怎么去博物馆的？"},
+          {"speaker": "Amy", "en": "We took a trip along the river.", "zh": "我们沿着河旅行。"},
+          {"speaker": "Sam", "en": "It took us an hour to arrive at the mountain.", "zh": "我们花了一个小时到达山上。"},
+          {"speaker": "Amy", "en": "Look! The wall is beautiful!", "zh": "看！那城墙真美！"}
         ]},
-        {"unit": "Module 4", "sentences": [
-          {"en": "What's the matter?", "zh": "怎么啦？"},
-          {"en": "I want to wear my new shorts.", "zh": "我想穿我的新短裤。"},
-          {"en": "She has got a new pair of shorts.", "zh": "她有一条新短裤。"}
+        {"unit": "Module 4", "lines": [
+          {"speaker": "Amy", "en": "What's the matter, Sam?", "zh": "萨姆，怎么啦？"},
+          {"speaker": "Sam", "en": "I can't find my new shorts.", "zh": "我找不到我的新短裤了。"},
+          {"speaker": "Amy", "en": "Look! They are under your bag. That's OK.", "zh": "看！它们在书包下面。没关系。"},
+          {"speaker": "Sam", "en": "Thank you! I want to wear them.", "zh": "谢谢你！我想穿上它们。"}
         ]},
-        {"unit": "Module 5", "sentences": [
-          {"en": "Please give out the crayons.", "zh": "请分发蜡笔。"},
-          {"en": "How many crayons are there? There are forty.", "zh": "有多少支蜡笔？有四十支。"},
-          {"en": "Let's begin. All right.", "zh": "我们开始吧。好的。"}
+        {"unit": "Module 5", "lines": [
+          {"speaker": "Sam", "en": "Please give out the crayons.", "zh": "请分发蜡笔。"},
+          {"speaker": "Amy", "en": "How many crayons are there? There are forty.", "zh": "有多少支蜡笔？有四十支。"},
+          {"speaker": "Sam", "en": "Let's begin. All right.", "zh": "我们开始吧。好的。"},
+          {"speaker": "Amy", "en": "OK!", "zh": "好的！"}
         ]},
-        {"unit": "Module 6", "sentences": [
-          {"en": "He is good at football.", "zh": "他擅长踢足球。"},
-          {"en": "She can catch the ball well.", "zh": "她能很好地接住球。"},
-          {"en": "I think our team is fantastic.", "zh": "我认为我们的球队棒极了。"}
+        {"unit": "Module 6", "lines": [
+          {"speaker": "Amy", "en": "He is good at football.", "zh": "他擅长踢足球。"},
+          {"speaker": "Sam", "en": "She can catch the ball well.", "zh": "她能很好地接住球。"},
+          {"speaker": "Amy", "en": "I think our team is fantastic.", "zh": "我认为我们的球队棒极了。"},
+          {"speaker": "Sam", "en": "We are the winners!", "zh": "我们是获胜者！"}
         ]},
-        {"unit": "Module 7", "sentences": [
-          {"en": "Dogs are useful.", "zh": "狗很有用。"},
-          {"en": "The firefighter is kind.", "zh": "消防员很友善。"},
-          {"en": "This show is about a fire.", "zh": "这个节目是关于一场火灾的。"}
+        {"unit": "Module 7", "lines": [
+          {"speaker": "Amy", "en": "Dogs are useful.", "zh": "狗很有用。"},
+          {"speaker": "Sam", "en": "The firefighter is kind.", "zh": "消防员很友善。"},
+          {"speaker": "Amy", "en": "This show is about a fire.", "zh": "这个节目是关于一场火灾的。"},
+          {"speaker": "Sam", "en": "Let's watch the show.", "zh": "我们看这个节目吧。"}
         ]},
-        {"unit": "Module 8", "sentences": [
-          {"en": "School starts at eight o'clock.", "zh": "学校八点开始上课。"},
-          {"en": "I always go to bed before ten.", "zh": "我总是十点前上床睡觉。"},
-          {"en": "Let's do morning exercises in the playground.", "zh": "我们在操场上做早操吧。"}
+        {"unit": "Module 8", "lines": [
+          {"speaker": "Sam", "en": "School starts at eight o'clock.", "zh": "学校八点开始上课。"},
+          {"speaker": "Amy", "en": "I always go to bed before ten.", "zh": "我总是十点前上床睡觉。"},
+          {"speaker": "Sam", "en": "Let's do morning exercises in the playground.", "zh": "我们在操场上做早操吧。"},
+          {"speaker": "Amy", "en": "Yes! The bell is ringing.", "zh": "好的！铃声响了。"}
         ]},
-        {"unit": "Module 9", "sentences": [
-          {"en": "I feel bored.", "zh": "我觉得无聊。"},
-          {"en": "She is sad because she misses her cat.", "zh": "她很难过，因为她想念她的猫。"},
-          {"en": "Don't be angry.", "zh": "别生气。"}
+        {"unit": "Module 9", "lines": [
+          {"speaker": "Amy", "en": "I feel bored.", "zh": "我觉得无聊。"},
+          {"speaker": "Sam", "en": "Are you sad?", "zh": "你难过吗？"},
+          {"speaker": "Amy", "en": "I miss my cat.", "zh": "我想念我的猫。"},
+          {"speaker": "Sam", "en": "Don't be sad. Let's go to the farm!", "zh": "别难过。我们去农场吧！"}
         ]},
-        {"unit": "Module 10", "sentences": [
-          {"en": "Let's play hide and seek.", "zh": "我们玩捉迷藏吧。"},
-          {"en": "Don't shout at the baby.", "zh": "不要对婴儿大喊。"},
-          {"en": "The cat is under the sofa.", "zh": "猫在沙发下面。"}
+        {"unit": "Module 10", "lines": [
+          {"speaker": "Sam", "en": "Let's play hide and seek.", "zh": "我们玩捉迷藏吧。"},
+          {"speaker": "Amy", "en": "OK. Don't shout at the baby.", "zh": "好的。不要对婴儿大喊。"},
+          {"speaker": "Sam", "en": "The cat is under the sofa.", "zh": "猫在沙发下面。"},
+          {"speaker": "Amy", "en": "Be careful! It's dangerous.", "zh": "小心！很危险。"}
         ]}
       ]
     },
     {
       "id": "5b",
       "modules": [
-        {"unit": "Module 1", "sentences": [
-          {"en": "Many years ago, we didn't have a television.", "zh": "很多年前，我们没有电视机。"},
-          {"en": "Life was different.", "zh": "生活不一样了。"},
-          {"en": "He couldn't write.", "zh": "他不会写字。"}
+        {"unit": "Module 1", "lines": [
+          {"speaker": "Amy", "en": "Many years ago, we didn't have a television.", "zh": "很多年前，我们没有电视机。"},
+          {"speaker": "Sam", "en": "Life was different.", "zh": "生活不一样了。"},
+          {"speaker": "Amy", "en": "He couldn't write.", "zh": "他不会写字。"},
+          {"speaker": "Sam", "en": "But now we can write emails!", "zh": "但现在我们会写电子邮件了！"}
         ]},
-        {"unit": "Module 2", "sentences": [
-          {"en": "She learnt a foreign language.", "zh": "她学了一门外语。"},
-          {"en": "He studied hard.", "zh": "他努力学习。"},
-          {"en": "She wrote a book.", "zh": "她写了一本书。"}
+        {"unit": "Module 2", "lines": [
+          {"speaker": "Amy", "en": "She learnt a foreign language.", "zh": "她学了一门外语。"},
+          {"speaker": "Sam", "en": "He studied hard.", "zh": "他努力学习。"},
+          {"speaker": "Amy", "en": "She wrote a book.", "zh": "她写了一本书。"},
+          {"speaker": "Sam", "en": "She is a good dancer!", "zh": "她是一名优秀的舞蹈演员！"}
         ]},
-        {"unit": "Module 3", "sentences": [
-          {"en": "I had a hamburger for breakfast.", "zh": "我早餐吃了一个汉堡包。"},
-          {"en": "Fish and chips is a traditional English dish.", "zh": "炸鱼加炸薯条是一道传统英国菜。"},
-          {"en": "What did you have for lunch?", "zh": "你午餐吃了什么？"}
+        {"unit": "Module 3", "lines": [
+          {"speaker": "Amy", "en": "I had a hamburger for breakfast.", "zh": "我早餐吃了一个汉堡包。"},
+          {"speaker": "Sam", "en": "Fish and chips is a traditional English dish.", "zh": "炸鱼加炸薯条是一道传统英国菜。"},
+          {"speaker": "Amy", "en": "What did you have for lunch?", "zh": "你午餐吃了什么？"},
+          {"speaker": "Sam", "en": "I had a sandwich.", "zh": "我吃了一个三明治。"}
         ]},
-        {"unit": "Module 4", "sentences": [
-          {"en": "Let's go to the library.", "zh": "我们去图书馆吧。"},
-          {"en": "This is my library card.", "zh": "这是我的借书证。"},
-          {"en": "He sent me an e-book.", "zh": "他给我发了一本电子书。"}
+        {"unit": "Module 4", "lines": [
+          {"speaker": "Sam", "en": "Let's go to the library.", "zh": "我们去图书馆吧。"},
+          {"speaker": "Amy", "en": "This is my library card.", "zh": "这是我的借书证。"},
+          {"speaker": "Sam", "en": "He sent me an e-book.", "zh": "他给我发了一本电子书。"},
+          {"speaker": "Amy", "en": "Great! Let's read it together.", "zh": "太好了！我们一起读吧。"}
         ]},
-        {"unit": "Module 5", "sentences": [
-          {"en": "Look at this umbrella. It's lovely.", "zh": "看这把雨伞。它很漂亮。"},
-          {"en": "The wheel of my toy car is broken.", "zh": "我的玩具车的轮子坏了。"},
-          {"en": "Can I try it on?", "zh": "我可以试一下吗？"}
+        {"unit": "Module 5", "lines": [
+          {"speaker": "Amy", "en": "Look at this umbrella. It's lovely.", "zh": "看这把雨伞。它很漂亮。"},
+          {"speaker": "Sam", "en": "The wheel of my toy car is broken.", "zh": "我的玩具车的轮子坏了。"},
+          {"speaker": "Amy", "en": "Can I try it on?", "zh": "我可以试一下吗？"},
+          {"speaker": "Sam", "en": "Yes, of course.", "zh": "当然可以。"}
         ]},
-        {"unit": "Module 6", "sentences": [
-          {"en": "It's in the north of China.", "zh": "它在中国的北部。"},
-          {"en": "He rode a horse in the west.", "zh": "他在西部骑了马。"},
-          {"en": "We stayed in a village in June.", "zh": "六月我们待在一个村子里。"}
+        {"unit": "Module 6", "lines": [
+          {"speaker": "Sam", "en": "It's in the north of China.", "zh": "它在中国的北部。"},
+          {"speaker": "Amy", "en": "He rode a horse in the west.", "zh": "他在西部骑了马。"},
+          {"speaker": "Sam", "en": "We stayed in a village in June.", "zh": "六月我们待在一个村子里。"},
+          {"speaker": "Amy", "en": "Let's remember this trip!", "zh": "让我们记住这次旅行吧！"}
         ]},
-        {"unit": "Module 7", "sentences": [
-          {"en": "My father is a worker.", "zh": "我爸爸是一名工人。"},
-          {"en": "He goes to the factory early every day.", "zh": "他每天早早地去工厂。"},
-          {"en": "Don't worry. The taxi is coming.", "zh": "别担心。出租车马上就来。"}
+        {"unit": "Module 7", "lines": [
+          {"speaker": "Amy", "en": "My father is a worker.", "zh": "我爸爸是一名工人。"},
+          {"speaker": "Sam", "en": "He goes to the factory early every day.", "zh": "他每天早早地去工厂。"},
+          {"speaker": "Amy", "en": "Don't worry. The taxi is coming.", "zh": "别担心。出租车马上就来。"},
+          {"speaker": "Sam", "en": "OK, let's go.", "zh": "好的，我们走吧。"}
         ]},
-        {"unit": "Module 8", "sentences": [
-          {"en": "I drew a dragon on a piece of paper.", "zh": "我在一张纸上画了一条龙。"},
-          {"en": "I cut the paper with scissors.", "zh": "我用剪刀剪纸。"},
-          {"en": "I tied a piece of paper to a stick with string.", "zh": "我用绳子把一张纸系在木棍上。"}
+        {"unit": "Module 8", "lines": [
+          {"speaker": "Sam", "en": "I drew a dragon on a piece of paper.", "zh": "我在一张纸上画了一条龙。"},
+          {"speaker": "Amy", "en": "I cut the paper with scissors.", "zh": "我用剪刀剪纸。"},
+          {"speaker": "Sam", "en": "I tied a piece of paper to a stick with string.", "zh": "我用绳子把一张纸系在木棍上。"},
+          {"speaker": "Amy", "en": "Wow, it's great!", "zh": "哇，太棒了！"}
         ]},
-        {"unit": "Module 9", "sentences": [
-          {"en": "The actor told a joke. Everyone laughed.", "zh": "演员讲了个笑话。大家都笑了。"},
-          {"en": "We went to the theatre last night.", "zh": "昨晚我们去了剧院。"},
-          {"en": "Don't forget to bring your book.", "zh": "别忘了带你的书。"}
+        {"unit": "Module 9", "lines": [
+          {"speaker": "Amy", "en": "The actor told a joke. Everyone laughed.", "zh": "演员讲了个笑话。大家都笑了。"},
+          {"speaker": "Sam", "en": "We went to the theatre last night.", "zh": "昨晚我们去了剧院。"},
+          {"speaker": "Amy", "en": "Don't forget to bring your book.", "zh": "别忘了带你的书。"},
+          {"speaker": "Sam", "en": "OK. I will read it at home.", "zh": "好的。我会在家读它。"}
         ]},
-        {"unit": "Module 10", "sentences": [
-          {"en": "When are you going to the airport?", "zh": "你什么时候去机场？"},
-          {"en": "I'm nervous, but it's all right.", "zh": "我很紧张，但没关系。"},
-          {"en": "Don't forget your ticket and passport.", "zh": "别忘了你的票和护照。"}
+        {"unit": "Module 10", "lines": [
+          {"speaker": "Amy", "en": "When are you going to the airport?", "zh": "你什么时候去机场？"},
+          {"speaker": "Sam", "en": "I'm nervous, but it's all right.", "zh": "我很紧张，但没关系。"},
+          {"speaker": "Amy", "en": "Don't forget your ticket and passport.", "zh": "别忘了你的票和护照。"},
+          {"speaker": "Sam", "en": "Thank you! Let's go.", "zh": "谢谢你！我们走吧。"}
         ]}
       ]
     },
     {
       "id": "6a",
       "modules": [
-        {"unit": "Module 1", "sentences": [
-          {"en": "It's more than twenty thousand kilometres long.", "zh": "它有两万多公里长。"},
-          {"en": "Can you tell me something about China?", "zh": "你能告诉我一些关于中国的事情吗？"},
-          {"en": "It has got more than one million people.", "zh": "它有一百多万人口。"}
+        {"unit": "Module 1", "lines": [
+          {"speaker": "Sam", "en": "It's more than twenty thousand kilometres long.", "zh": "它有两万多公里长。"},
+          {"speaker": "Amy", "en": "Can you tell me something about China?", "zh": "你能告诉我一些关于中国的事情吗？"},
+          {"speaker": "Sam", "en": "It has got more than one million people.", "zh": "它有一百多万人口。"},
+          {"speaker": "Amy", "en": "Wow! Let me look at the map.", "zh": "哇！让我看看地图。"}
         ]},
-        {"unit": "Module 2", "sentences": [
-          {"en": "There's a Chinatown in New York.", "zh": "纽约有一条唐人街。"},
-          {"en": "There are lots of shops and restaurants there.", "zh": "那里有许多商店和餐馆。"},
-          {"en": "We can see Chinese dancing there.", "zh": "我们可以在那里看到中国舞蹈。"}
+        {"unit": "Module 2", "lines": [
+          {"speaker": "Amy", "en": "There's a Chinatown in New York.", "zh": "纽约有一条唐人街。"},
+          {"speaker": "Sam", "en": "There are lots of shops and restaurants there.", "zh": "那里有许多商店和餐馆。"},
+          {"speaker": "Amy", "en": "We can see Chinese dancing there.", "zh": "我们可以在那里看到中国舞蹈。"},
+          {"speaker": "Sam", "en": "Then let's go and see!", "zh": "那我们去看看吧！"}
         ]},
-        {"unit": "Module 3", "sentences": [
-          {"en": "My hobby is collecting stamps.", "zh": "我的爱好是集邮。"},
-          {"en": "I collect stamps from many countries.", "zh": "我收集来自许多国家的邮票。"},
-          {"en": "Have you got any dolls?", "zh": "你有玩具娃娃吗？"}
+        {"unit": "Module 3", "lines": [
+          {"speaker": "Sam", "en": "My hobby is collecting stamps.", "zh": "我的爱好是集邮。"},
+          {"speaker": "Amy", "en": "I collect stamps from many countries.", "zh": "我收集来自许多国家的邮票。"},
+          {"speaker": "Sam", "en": "Have you got any dolls?", "zh": "你有玩具娃娃吗？"},
+          {"speaker": "Amy", "en": "No, but I have got some bicycles.", "zh": "没有，但我有几辆自行车。"}
         ]},
-        {"unit": "Module 4", "sentences": [
-          {"en": "Thanksgiving is my favourite festival.", "zh": "感恩节是我最喜欢的节日。"},
-          {"en": "We hang lanterns at the Lantern Festival.", "zh": "我们在元宵节挂灯笼。"},
-          {"en": "We eat mooncakes at the Mid-Autumn Festival.", "zh": "我们中秋节吃月饼。"}
+        {"unit": "Module 4", "lines": [
+          {"speaker": "Amy", "en": "Thanksgiving is my favourite festival.", "zh": "感恩节是我最喜欢的节日。"},
+          {"speaker": "Sam", "en": "We hang lanterns at the Lantern Festival.", "zh": "我们在元宵节挂灯笼。"},
+          {"speaker": "Amy", "en": "We eat mooncakes at the Mid-Autumn Festival.", "zh": "我们中秋节吃月饼。"},
+          {"speaker": "Sam", "en": "All the festivals are special!", "zh": "所有的节日都很特别！"}
         ]},
-        {"unit": "Module 5", "sentences": [
-          {"en": "Pleased to meet you!", "zh": "很高兴见到你！"},
-          {"en": "Can you be my pen friend?", "zh": "你能做我的笔友吗？"},
-          {"en": "She is learning French.", "zh": "她正在学法语。"}
+        {"unit": "Module 5", "lines": [
+          {"speaker": "Sam", "en": "Pleased to meet you!", "zh": "很高兴见到你！"},
+          {"speaker": "Amy", "en": "Pleased to meet you, too!", "zh": "我也很高兴见到你！"},
+          {"speaker": "Sam", "en": "Can you be my pen friend?", "zh": "你能做我的笔友吗？"},
+          {"speaker": "Amy", "en": "Yes! This is my address.", "zh": "可以！这是我的地址。"}
         ]},
-        {"unit": "Module 6", "sentences": [
-          {"en": "I often use chopsticks.", "zh": "我经常用筷子。"},
-          {"en": "It's difficult to use a knife and fork.", "zh": "用刀叉很难。"},
-          {"en": "She can speak Japanese.", "zh": "她会说日语。"}
+        {"unit": "Module 6", "lines": [
+          {"speaker": "Amy", "en": "I often use chopsticks.", "zh": "我经常用筷子。"},
+          {"speaker": "Sam", "en": "It's difficult to use a knife and fork.", "zh": "用刀叉很难。"},
+          {"speaker": "Amy", "en": "She can speak Japanese.", "zh": "她会说日语。"},
+          {"speaker": "Sam", "en": "And I can speak French.", "zh": "而且我会说法语。"}
         ]},
-        {"unit": "Module 7", "sentences": [
-          {"en": "I don't believe it.", "zh": "我不相信。"},
-          {"en": "Pandas love bamboo.", "zh": "熊猫喜欢竹子。"},
-          {"en": "The snake comes out of the box.", "zh": "蛇从盒子里爬出来。"}
+        {"unit": "Module 7", "lines": [
+          {"speaker": "Sam", "en": "I don't believe it.", "zh": "我不相信。"},
+          {"speaker": "Amy", "en": "Pandas love bamboo.", "zh": "熊猫喜欢竹子。"},
+          {"speaker": "Sam", "en": "The snake comes out of the box.", "zh": "蛇从盒子里爬出来。"},
+          {"speaker": "Amy", "en": "Ah! Its body is long.", "zh": "啊！它的身体很长。"}
         ]},
-        {"unit": "Module 8", "sentences": [
-          {"en": "I'd love to see your photos.", "zh": "我很想看看你的照片。"},
-          {"en": "Long ago, people didn't have cameras.", "zh": "很久以前，人们没有照相机。"},
-          {"en": "Please stop talking.", "zh": "请别说话了。"}
+        {"unit": "Module 8", "lines": [
+          {"speaker": "Amy", "en": "I'd love to see your photos.", "zh": "我很想看看你的照片。"},
+          {"speaker": "Sam", "en": "Long ago, people didn't have cameras.", "zh": "很久以前，人们没有照相机。"},
+          {"speaker": "Amy", "en": "Please stop talking. Let's look at the photos.", "zh": "请别说话了。我们看照片吧。"},
+          {"speaker": "Sam", "en": "OK. Here is my camera!", "zh": "好的。这是我的照相机！"}
         ]},
-        {"unit": "Module 9", "sentences": [
-          {"en": "There are flags all around the building.", "zh": "大楼四周都是旗帜。"},
-          {"en": "Many countries are member states of the UN.", "zh": "许多国家是联合国的成员国。"},
-          {"en": "We should look around inside.", "zh": "我们应该到里面四处看看。"}
+        {"unit": "Module 9", "lines": [
+          {"speaker": "Sam", "en": "There are flags all around the building.", "zh": "大楼四周都是旗帜。"},
+          {"speaker": "Amy", "en": "Many countries are member states of the UN.", "zh": "许多国家是联合国的成员国。"},
+          {"speaker": "Sam", "en": "We should look around inside.", "zh": "我们应该到里面四处看看。"},
+          {"speaker": "Amy", "en": "OK, let's go inside.", "zh": "好的，我们进去吧。"}
         ]},
-        {"unit": "Module 10", "sentences": [
-          {"en": "We should stand in line.", "zh": "我们应该排队。"},
-          {"en": "Be quiet, please.", "zh": "请保持安静。"},
-          {"en": "Don't cross the road here.", "zh": "不要在这里过马路。"}
+        {"unit": "Module 10", "lines": [
+          {"speaker": "Amy", "en": "We should stand in line.", "zh": "我们应该排队。"},
+          {"speaker": "Sam", "en": "Be quiet, please.", "zh": "请保持安静。"},
+          {"speaker": "Amy", "en": "Don't cross the road here.", "zh": "不要在这里过马路。"},
+          {"speaker": "Sam", "en": "OK. Let's wait for the light.", "zh": "好的。我们等绿灯吧。"}
         ]}
       ]
     },
     {
       "id": "6b",
       "modules": [
-        {"unit": "Module 1", "sentences": [
-          {"en": "Look at the cashier.", "zh": "看那位收银员。"},
-          {"en": "Be careful! The car is coming.", "zh": "当心！车来了。"},
-          {"en": "It's two dollars and fifty cents.", "zh": "它是两美元五十美分。"}
+        {"unit": "Module 1", "lines": [
+          {"speaker": "Amy", "en": "Look at the cashier.", "zh": "看那位收银员。"},
+          {"speaker": "Sam", "en": "It's two dollars and fifty cents.", "zh": "它是两美元五十美分。"},
+          {"speaker": "Amy", "en": "Here you are.", "zh": "给你。"},
+          {"speaker": "Sam", "en": "Thank you. Be careful! The car is coming.", "zh": "谢谢。当心！车来了。"}
         ]},
-        {"unit": "Module 2", "sentences": [
-          {"en": "The ducks are swimming in the pond.", "zh": "鸭子在池塘里游泳。"},
-          {"en": "It looks like a big cloud.", "zh": "它看起来像一大片云。"},
-          {"en": "See you later.", "zh": "回头见。"}
+        {"unit": "Module 2", "lines": [
+          {"speaker": "Amy", "en": "Look at the pond. The ducks are swimming.", "zh": "看那个池塘。鸭子在游泳。"},
+          {"speaker": "Sam", "en": "And that white one looks like a big cloud.", "zh": "那只白色的看起来像一大片云。"},
+          {"speaker": "Amy", "en": "Ha ha! See you later.", "zh": "哈哈！回头见。"},
+          {"speaker": "Sam", "en": "See you later!", "zh": "回头见！"}
         ]},
-        {"unit": "Module 3", "sentences": [
-          {"en": "The sun is shining.", "zh": "太阳正在照耀。"},
-          {"en": "Look at the rabbits. They are eating grass.", "zh": "看那些兔子。它们在吃草。"},
-          {"en": "The clouds are flying away.", "zh": "云正在飘走。"}
+        {"unit": "Module 3", "lines": [
+          {"speaker": "Sam", "en": "The sun is shining.", "zh": "太阳正在照耀。"},
+          {"speaker": "Amy", "en": "Look at the rabbits. They are eating grass.", "zh": "看那些兔子。它们在吃草。"},
+          {"speaker": "Sam", "en": "The clouds are flying away.", "zh": "云正在飘走。"},
+          {"speaker": "Amy", "en": "The cows are eating too.", "zh": "奶牛也在吃草。"}
         ]},
-        {"unit": "Module 4", "sentences": [
-          {"en": "The balloons are flying up the stairs.", "zh": "气球正顺着楼梯往上飞。"},
-          {"en": "What a mess!", "zh": "真是一团糟！"},
-          {"en": "Let's clean the room.", "zh": "让我们打扫房间吧。"}
+        {"unit": "Module 4", "lines": [
+          {"speaker": "Amy", "en": "The balloons are flying up the stairs.", "zh": "气球正顺着楼梯往上飞。"},
+          {"speaker": "Sam", "en": "What a mess!", "zh": "真是一团糟！"},
+          {"speaker": "Amy", "en": "Let's clean the room.", "zh": "让我们打扫房间吧。"},
+          {"speaker": "Sam", "en": "OK. Let's make it clean.", "zh": "好的。我们把它打扫干净吧。"}
         ]},
-        {"unit": "Module 5", "sentences": [
-          {"en": "The dog is barking loudly.", "zh": "狗在大声叫。"},
-          {"en": "He is playing the suona for the third time.", "zh": "他正在第三次吹唢呐。"},
-          {"en": "There is nothing in the box.", "zh": "盒子里什么也没有。"}
+        {"unit": "Module 5", "lines": [
+          {"speaker": "Amy", "en": "Listen! The dog is barking loudly.", "zh": "听！狗在大声叫。"},
+          {"speaker": "Sam", "en": "He is playing the suona for the third time.", "zh": "他正在第三次吹唢呐。"},
+          {"speaker": "Amy", "en": "There is nothing in the box.", "zh": "盒子里什么也没有。"},
+          {"speaker": "Sam", "en": "Let's go and play with him!", "zh": "我们去和他玩吧！"}
         ]},
-        {"unit": "Module 6", "sentences": [
-          {"en": "He is interested in space.", "zh": "他对太空感兴趣。"},
-          {"en": "The taikonaut brought back some seeds.", "zh": "宇航员带回了一些种子。"},
-          {"en": "We decided to make a paper spaceship.", "zh": "我们决定做一艘纸宇宙飞船。"}
+        {"unit": "Module 6", "lines": [
+          {"speaker": "Amy", "en": "He is interested in space.", "zh": "他对太空感兴趣。"},
+          {"speaker": "Sam", "en": "The taikonaut brought back some seeds.", "zh": "宇航员带回了一些种子。"},
+          {"speaker": "Amy", "en": "We decided to make a paper spaceship.", "zh": "我们决定做一艘纸宇宙飞船。"},
+          {"speaker": "Sam", "en": "Let's finish it today!", "zh": "我们今天把它完成吧！"}
         ]},
-        {"unit": "Module 7", "sentences": [
-          {"en": "He spent about twenty-one hours in space.", "zh": "他在太空度过了大约二十一个小时。"},
-          {"en": "She was born in 1978.", "zh": "她出生于1978年。"},
-          {"en": "She is a role model all over the world.", "zh": "她是全世界的榜样。"}
+        {"unit": "Module 7", "lines": [
+          {"speaker": "Sam", "en": "He spent about twenty-one hours in space.", "zh": "他在太空度过了大约二十一个小时。"},
+          {"speaker": "Amy", "en": "She was born in 1978.", "zh": "她出生于1978年。"},
+          {"speaker": "Sam", "en": "She is a role model all over the world.", "zh": "她是全世界的榜样。"},
+          {"speaker": "Amy", "en": "I want to fly to space someday!", "zh": "我将来也想飞上太空！"}
         ]},
-        {"unit": "Module 8", "sentences": [
-          {"en": "Why are you laughing? I made a mistake.", "zh": "你为什么笑？我犯了个错误。"},
-          {"en": "We planned to play baseball.", "zh": "我们计划打棒球。"},
-          {"en": "Don't be afraid to make mistakes.", "zh": "不要害怕犯错误。"}
+        {"unit": "Module 8", "lines": [
+          {"speaker": "Amy", "en": "Why are you laughing? I made a mistake.", "zh": "你为什么笑？我犯了个错误。"},
+          {"speaker": "Sam", "en": "We planned to play baseball.", "zh": "我们计划打棒球。"},
+          {"speaker": "Amy", "en": "Don't be afraid to make mistakes.", "zh": "不要害怕犯错误。"},
+          {"speaker": "Sam", "en": "OK. Let's play baseball with a smile!", "zh": "好的。我们微笑着打棒球吧！"}
         ]},
-        {"unit": "Module 9", "sentences": [
-          {"en": "Best wishes to you!", "zh": "向你致以最美好的祝愿！"},
-          {"en": "I will keep our friendship forever.", "zh": "我将永远保留我们的友谊。"},
-          {"en": "What a wonderful time!", "zh": "多么美好的时光啊！"}
+        {"unit": "Module 9", "lines": [
+          {"speaker": "Sam", "en": "Best wishes to you!", "zh": "向你致以最美好的祝愿！"},
+          {"speaker": "Amy", "en": "I will keep our friendship forever.", "zh": "我将永远保留我们的友谊。"},
+          {"speaker": "Sam", "en": "What a wonderful time!", "zh": "多么美好的时光啊！"},
+          {"speaker": "Amy", "en": "I wish you happiness!", "zh": "祝你幸福！"}
         ]},
-        {"unit": "Module 10", "sentences": [
-          {"en": "We are going to middle school in September.", "zh": "我们九月份要上中学了。"},
-          {"en": "I'm excited about middle school.", "zh": "我对中学感到兴奋。"},
-          {"en": "She gave a speech to her classmates.", "zh": "她给同学们做了一次演讲。"}
+        {"unit": "Module 10", "lines": [
+          {"speaker": "Amy", "en": "We are going to middle school in September.", "zh": "我们九月份要上中学了。"},
+          {"speaker": "Sam", "en": "I'm excited about middle school.", "zh": "我对中学感到兴奋。"},
+          {"speaker": "Amy", "en": "She gave a speech to her classmates.", "zh": "她给同学们做了一次演讲。"},
+          {"speaker": "Sam", "en": "Let's say goodbye to our primary school.", "zh": "让我们向小学道别吧。"}
         ]}
       ]
     }

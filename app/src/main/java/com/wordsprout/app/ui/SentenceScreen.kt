@@ -1,10 +1,12 @@
 package com.wordsprout.app.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
@@ -46,7 +47,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.wordsprout.app.data.SentenceItem
+import com.wordsprout.app.data.Book
+import com.wordsprout.app.data.DialogueLine
 import com.wordsprout.app.data.SentenceModule
 import com.wordsprout.app.ui.theme.Handwriting
 import com.wordsprout.app.ui.theme.Ink
@@ -57,6 +59,10 @@ import com.wordsprout.app.ui.theme.SoftGray
 import com.wordsprout.app.ui.theme.SunnyInk
 import com.wordsprout.app.ui.theme.SunnyLight
 import com.wordsprout.app.viewmodel.AppViewModel
+
+private val RightBubble = Color(0xFFEDF6E3)
+private val ActiveBubble = SunnyLight
+private val BubblePanel = Color(0xFFFBF7EC)
 
 @Composable
 fun SentenceScreen(vm: AppViewModel) {
@@ -76,20 +82,20 @@ fun SentenceScreen(vm: AppViewModel) {
 
     val active = practiceIndex
     if (active != null && modules.isNotEmpty()) {
-        SentencePractice(
+        DialoguePractice(
             vm = vm,
             bookId = book.id,
             module = modules[mIndex],
-            startIndex = active.coerceIn(0, modules[mIndex].sentences.lastIndex),
+            startIndex = active.coerceIn(0, modules[mIndex].lines.lastIndex),
             wide = wide,
             onExit = { practiceIndex = null },
         )
     } else if (modules.isEmpty()) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text("这一册暂时没有句型内容", fontSize = 14.sp, color = SoftGray)
+            Text("这一册暂时没有对话内容", fontSize = 14.sp, color = SoftGray)
         }
     } else {
-        SentenceList(
+        DialogueList(
             vm = vm,
             books = books,
             bookIndex = bookIndex,
@@ -108,9 +114,9 @@ fun SentenceScreen(vm: AppViewModel) {
 }
 
 @Composable
-private fun SentenceList(
+private fun DialogueList(
     vm: AppViewModel,
-    books: List<com.wordsprout.app.data.Book>,
+    books: List<Book>,
     bookIndex: Int,
     onBookChange: (Int) -> Unit,
     bookId: String,
@@ -122,11 +128,12 @@ private fun SentenceList(
 ) {
     val module = modules[moduleIndex]
     val repeat = AppViewModel.SENTENCE_REPEAT
-    val readsOf = { i: Int -> vm.sentenceReads(bookId, module.unit, i) }
-    val doneCount = module.sentences.indices.count { readsOf(it) >= repeat }
-    val started = module.sentences.indices.any { readsOf(it) > 0 }
-    val firstUnfinished = module.sentences.indices.firstOrNull { readsOf(it) < repeat } ?: 0
-    val allDone = doneCount == module.sentences.size
+    val readsOf = { line: DialogueLine -> vm.sentenceReads(bookId, module.unit, line.en) }
+    val doneCount = module.lines.count { readsOf(it) >= repeat }
+    val started = module.lines.any { readsOf(it) > 0 }
+    val firstUnfinished = module.lines.indexOfFirst { readsOf(it) < repeat }.takeIf { it >= 0 } ?: 0
+    val allDone = doneCount == module.lines.size
+    val firstSpeaker = module.lines.firstOrNull()?.speaker
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -138,12 +145,12 @@ private fun SentenceList(
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("句型朗读", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Ink)
+                    Text("对话朗读", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Ink)
                     Text("点单词听发音，每句跟读 10 遍", fontSize = 12.sp, color = SoftGray)
                 }
                 Surface(color = SunnyLight, shape = RoundedCornerShape(50)) {
                     Text(
-                        "本课已读完 $doneCount / ${module.sentences.size} 句",
+                        "本课已读完 $doneCount / ${module.lines.size} 句",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = SunnyInk,
@@ -168,7 +175,7 @@ private fun SentenceList(
             Spacer(Modifier.height(6.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 itemsIndexed(modules) { i, m ->
-                    val done = m.sentences.indices.all { vm.sentenceReads(bookId, m.unit, it) >= repeat }
+                    val done = m.lines.all { vm.sentenceReads(bookId, m.unit, it.en) >= repeat }
                     FilterChip(
                         selected = i == moduleIndex,
                         onClick = { onModuleChange(i) },
@@ -191,74 +198,124 @@ private fun SentenceList(
                         allDone -> "再读一遍"
                         started -> "继续朗读"
                         else -> "开始朗读"
-                    } + "（${module.unit} · ${module.sentences.size} 句）",
+                    } + "（${module.unit} · ${module.lines.size} 句）",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                 )
             }
             Spacer(Modifier.height(12.dp))
-            LazyColumn(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-                contentPadding = PaddingValues(bottom = 20.dp),
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                itemsIndexed(module.sentences) { i, sentence ->
-                    SentenceCard(
-                        sentence = sentence,
-                        reads = readsOf(i),
-                        onSpeak = { vm.speak(sentence.en) },
+                module.lines.forEachIndexed { i, line ->
+                    val reads = readsOf(line)
+                    val done = reads >= repeat
+                    DialogueBubble(
+                        line = line,
+                        alignEnd = line.speaker != firstSpeaker,
+                        bg = if (line.speaker != firstSpeaker) RightBubble else Color.White,
+                        widthFraction = 0.64f,
+                        active = false,
+                        done = done,
                         onClick = { onOpen(i) },
-                    )
+                    ) {
+                        DialogueText(line)
+                        Spacer(Modifier.height(8.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            RepeatDots(reads = reads, dotSize = 7, spacing = 3)
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                if (done) "已读满 10 遍" else "已读 $reads / 10",
+                                fontSize = 11.sp,
+                                fontWeight = if (done) FontWeight.SemiBold else FontWeight.Normal,
+                                color = if (done) LeafGreenDark else SoftGray,
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Surface(
+                                onClick = { vm.speak(line.en) },
+                                shape = CircleShape,
+                                color = Color.White,
+                            ) {
+                                Text("🔊", fontSize = 13.sp, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
+                            }
+                        }
+                    }
                 }
+                Spacer(Modifier.height(12.dp))
             }
         }
     }
 }
 
 @Composable
-private fun SentenceCard(
-    sentence: SentenceItem,
-    reads: Int,
-    onSpeak: () -> Unit,
+private fun DialogueText(line: DialogueLine) {
+    Text(
+        line.en,
+        fontSize = 19.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = Ink,
+        fontFamily = Handwriting,
+        lineHeight = 26.sp,
+    )
+    Spacer(Modifier.height(4.dp))
+    Text(line.zh, fontSize = 12.sp, color = SoftGray, lineHeight = 18.sp)
+}
+
+@Composable
+private fun DialogueBubble(
+    line: DialogueLine,
+    alignEnd: Boolean,
+    bg: Color,
+    widthFraction: Float,
+    active: Boolean,
+    done: Boolean,
     onClick: () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
-    val done = reads >= AppViewModel.SENTENCE_REPEAT
-    Surface(
-        onClick = onClick,
+    val firstLetter = line.speaker.firstOrNull()?.uppercase() ?: "A"
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        color = Color.White,
-        shape = RoundedCornerShape(20.dp),
+        horizontalAlignment = if (alignEnd) Alignment.End else Alignment.Start,
     ) {
         Row(
-            modifier = Modifier.padding(start = 16.dp, end = 6.dp, top = 14.dp, bottom = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(horizontal = 10.dp),
         ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    sentence.en,
-                    fontSize = 19.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Ink,
-                    fontFamily = Handwriting,
-                    lineHeight = 26.sp,
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(sentence.zh, fontSize = 12.sp, color = SoftGray, lineHeight = 18.sp)
-                Spacer(Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RepeatDots(reads = reads, dotSize = 8)
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        if (done) "已读满 10 遍" else "已读 $reads / 10",
-                        fontSize = 11.sp,
-                        fontWeight = if (done) FontWeight.SemiBold else FontWeight.Normal,
-                        color = if (done) LeafGreenDark else SoftGray,
-                    )
-                }
+            Box(
+                Modifier
+                    .size(16.dp)
+                    .clip(CircleShape)
+                    .background(if (alignEnd) LeafGreenLight else SunnyLight),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(firstLetter, fontSize = 9.sp, fontWeight = FontWeight.Bold, color = if (alignEnd) LeafGreenDark else SunnyInk)
             }
-            TextButton(onClick = onSpeak) {
-                Text("🔊", fontSize = 18.sp)
-            }
+            Spacer(Modifier.width(5.dp))
+            Text(
+                if (done) "${line.speaker} · ✓" else line.speaker,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                color = if (done) LeafGreenDark else SoftGray,
+            )
+        }
+        Surface(
+            onClick = onClick,
+            modifier = Modifier.fillMaxWidth(widthFraction),
+            shape = RoundedCornerShape(18.dp),
+            color = bg,
+            border = if (active) BorderStroke(2.dp, LeafGreen) else null,
+        ) {
+            Column(
+                Modifier.padding(
+                    horizontal = if (active) 14.dp else 12.dp,
+                    vertical = if (active) 12.dp else 9.dp,
+                ),
+                content = content,
+            )
         }
     }
 }
@@ -279,7 +336,7 @@ private fun RepeatDots(reads: Int, dotSize: Int, spacing: Int = 4) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SentencePractice(
+private fun DialoguePractice(
     vm: AppViewModel,
     bookId: String,
     module: SentenceModule,
@@ -288,17 +345,18 @@ private fun SentencePractice(
     onExit: () -> Unit,
 ) {
     var index by remember(bookId, module.unit) { mutableStateOf(startIndex) }
-    val sentence = module.sentences.getOrNull(index) ?: return
-    val tokens = remember(sentence.en) { tokenize(sentence.en) }
+    val line = module.lines.getOrNull(index) ?: return
+    val tokens = remember(line.en) { tokenize(line.en) }
     var selectedWord by remember(bookId, module.unit, index) { mutableStateOf<Int?>(null) }
     val repeat = AppViewModel.SENTENCE_REPEAT
-    val reads = vm.sentenceReads(bookId, module.unit, index)
+    val reads = vm.sentenceReads(bookId, module.unit, line.en)
     val done = reads >= repeat
-    val isLast = index == module.sentences.lastIndex
+    val isLast = index == module.lines.lastIndex
+    val firstSpeaker = module.lines.first().speaker
 
     BackHandler(onBack = onExit)
     LaunchedEffect(bookId, module.unit, index) {
-        vm.speak(sentence.en)
+        vm.speak(line.en)
     }
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -309,102 +367,142 @@ private fun SentencePractice(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = if (wide) 28.dp else 20.dp),
         ) {
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(4.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = onExit, contentPadding = PaddingValues(horizontal = 4.dp)) {
                     Text("← 返回", fontSize = 13.sp, color = SoftGray)
                 }
                 Column(Modifier.weight(1f)) {
                     Text(
-                        "${module.unit} · 句型朗读",
+                        "${module.unit} · 对话朗读",
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                         color = Ink,
                     )
                     Text(
-                        "第 ${index + 1} / ${module.sentences.size} 句",
+                        "第 ${index + 1} / ${module.lines.size} 句 · ${line.speaker}",
                         fontSize = 11.sp,
                         color = SoftGray,
                     )
                 }
                 RepeatDots(reads = reads, dotSize = 10, spacing = 4)
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
 
-            Surface(color = Color.White, shape = RoundedCornerShape(24.dp), shadowElevation = 2.dp) {
-                Column(Modifier.fillMaxWidth().padding(18.dp)) {
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        tokens.forEachIndexed { i, token ->
-                            val selected = selectedWord == i
-                            Surface(
-                                onClick = {
-                                    selectedWord = i
-                                    vm.speak(token.spoken)
-                                },
-                                shape = RoundedCornerShape(12.dp),
-                                color = if (selected) LeafGreenLight else Color.Transparent,
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(BubblePanel)
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                module.lines.forEachIndexed { i, item ->
+                    val alignEnd = item.speaker != firstSpeaker
+                    val itemDone = vm.sentenceReads(bookId, module.unit, item.en) >= repeat
+                    if (i == index) {
+                        DialogueBubble(
+                            line = item,
+                            alignEnd = alignEnd,
+                            bg = ActiveBubble,
+                            widthFraction = 1f,
+                            active = true,
+                            done = itemDone,
+                            onClick = {},
+                        ) {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                verticalArrangement = Arrangement.spacedBy(2.dp),
+                                modifier = Modifier.fillMaxWidth(),
                             ) {
+                                tokens.forEachIndexed { ti, token ->
+                                    val selected = selectedWord == ti
+                                    Surface(
+                                        onClick = {
+                                            selectedWord = ti
+                                            vm.speak(token.spoken)
+                                        },
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = if (selected) Color.White else Color.Transparent,
+                                    ) {
+                                        Text(
+                                            token.display,
+                                            fontSize = if (wide) 28.sp else 24.sp,
+                                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                                            fontFamily = Handwriting,
+                                            color = if (selected) LeafGreenDark else Ink,
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                        )
+                                    }
+                                }
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                "点单词听发音；读熟后点「听整句」或直接跟读",
+                                fontSize = 11.sp,
+                                color = SoftGray,
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            Surface(color = Color(0xFFFDFBF4), shape = RoundedCornerShape(14.dp)) {
                                 Text(
-                                    token.display,
-                                    fontSize = if (wide) 28.sp else 24.sp,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                                    fontFamily = Handwriting,
-                                    color = if (selected) LeafGreenDark else Ink,
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                    item.zh,
+                                    fontSize = 15.sp,
+                                    color = Ink,
+                                    lineHeight = 23.sp,
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
                                 )
                             }
                         }
-                    }
-                    Spacer(Modifier.height(10.dp))
-                    Text(
-                        "点单词听发音；读熟后点「听整句」或直接跟读",
-                        fontSize = 11.sp,
-                        color = SoftGray,
-                    )
-                    Spacer(Modifier.height(10.dp))
-                    Surface(color = Color(0xFFFDFBF4), shape = RoundedCornerShape(14.dp)) {
-                        Text(
-                            sentence.zh,
-                            fontSize = 15.sp,
-                            color = Ink,
-                            lineHeight = 23.sp,
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-                        )
+                    } else {
+                        DialogueBubble(
+                            line = item,
+                            alignEnd = alignEnd,
+                            bg = if (alignEnd) RightBubble else Color.White,
+                            widthFraction = 0.72f,
+                            active = false,
+                            done = itemDone,
+                            onClick = { index = i },
+                        ) {
+                            Text(
+                                item.en,
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = if (itemDone) SoftGray else Ink,
+                                fontFamily = Handwriting,
+                                lineHeight = 22.sp,
+                            )
+                        }
                     }
                 }
             }
 
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(12.dp))
 
             Surface(color = Color.White, shape = RoundedCornerShape(24.dp), shadowElevation = 2.dp) {
-                Column(Modifier.fillMaxWidth().padding(18.dp)) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("朗读计划", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Ink)
                         Spacer(Modifier.weight(1f))
                         Text("每句读 10 遍", fontSize = 12.sp, color = SoftGray)
                     }
-                    Spacer(Modifier.height(12.dp))
-                    RepeatDots(reads = reads, dotSize = 16, spacing = 8)
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(8.dp))
+                    RepeatDots(reads = reads, dotSize = 15, spacing = 8)
+                    Spacer(Modifier.height(8.dp))
                     Text(
                         when {
-                            done -> "🎉 这句话读满 10 遍啦！"
+                            done -> "🎉 这句对话读满 10 遍啦！"
                             else -> "第 ${reads + 1} / $repeat 遍 · 大声读出来，再点右边的按钮"
                         },
                         fontSize = 13.sp,
                         fontWeight = if (done) FontWeight.Bold else FontWeight.Normal,
                         color = if (done) LeafGreenDark else SoftGray,
                     )
-                    Spacer(Modifier.height(14.dp))
+                    Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         OutlinedButton(
                             onClick = {
                                 selectedWord = null
-                                vm.speak(sentence.en)
+                                vm.speak(line.en)
                             },
                             modifier = Modifier.weight(1f).height(54.dp),
                             shape = RoundedCornerShape(18.dp),
@@ -414,7 +512,7 @@ private fun SentencePractice(
                         Button(
                             onClick = {
                                 if (!done) {
-                                    vm.recordSentenceRead(bookId, module.unit, index)
+                                    vm.recordSentenceRead(bookId, module.unit, line.en)
                                 } else if (!isLast) {
                                     index += 1
                                 } else {
@@ -428,7 +526,7 @@ private fun SentencePractice(
                                 when {
                                     !done -> "我读了一遍（$reads/$repeat）"
                                     !isLast -> "下一句 →"
-                                    else -> "完成本课 🎉"
+                                    else -> "完成对话 🎉"
                                 },
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
@@ -437,7 +535,7 @@ private fun SentencePractice(
                     }
                 }
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(12.dp))
         }
     }
 }

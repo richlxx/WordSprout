@@ -19,13 +19,13 @@ class SentenceRepository(context: Context) {
             val modules = mutableListOf<SentenceModule>()
             for (j in 0 until modulesArray.length()) {
                 val moduleObj = modulesArray.getJSONObject(j)
-                val sentencesArray = moduleObj.getJSONArray("sentences")
-                val sentences = mutableListOf<SentenceItem>()
-                for (k in 0 until sentencesArray.length()) {
-                    val obj = sentencesArray.getJSONObject(k)
-                    sentences += SentenceItem(obj.getString("en"), obj.getString("zh"))
+                val linesArray = moduleObj.getJSONArray("lines")
+                val lines = mutableListOf<DialogueLine>()
+                for (k in 0 until linesArray.length()) {
+                    val obj = linesArray.getJSONObject(k)
+                    lines += DialogueLine(obj.getString("speaker"), obj.getString("en"), obj.getString("zh"))
                 }
-                modules += SentenceModule(moduleObj.getString("unit"), sentences)
+                modules += SentenceModule(moduleObj.getString("unit"), lines)
             }
             result += SentenceBook(bookObj.getString("id"), modules)
         }

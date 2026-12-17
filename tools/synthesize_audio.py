@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""预生成单词与句型的发音：edge-tts (en-GB-LibbyNeural) -> assets/audio/<md5>.mp3
+"""预生成单词与对话的发音：edge-tts (en-GB-LibbyNeural) -> assets/audio/<md5>.mp3
 
 用法（项目根目录）:
   uv venv .tools/tts/.venv
@@ -50,7 +50,7 @@ def collect_texts() -> list:
         sentences = json.loads(SENTENCES.read_text(encoding="utf-8"))
         for book in sentences["books"]:
             for module in book["modules"]:
-                for item in module["sentences"]:
+                for item in module["lines"]:
                     en = item["en"]
                     texts.append(en)
                     texts.extend(clean_token(tok) for tok in en.split())
@@ -117,16 +117,23 @@ async def main():
     stats = {"done": 0, "skip": 0, "failed": [], "total": len(uniques)}
     await asyncio.gather(*(synthesize(sem, t, stats) for t in uniques))
 
-    files = list(OUT.glob("*.mp3"))
-    size = sum(f.stat().st_size for f in files)
-    print(
-        f"finished done={stats['done']} skip={stats['skip']} failed={len(stats['failed'])} "
-        f"files={len(files)} size={size/1024/1024:.1f}MB",
-        flush=True,
-    )
     if stats["failed"]:
         print("failed texts:", stats["failed"], flush=True)
         sys.exit(1)
+
+    needed = {f"{key_of(t)}.mp3" for t in uniques}
+    removed = 0
+    for f in OUT.glob("*.mp3"):
+        if f.name not in needed:
+            f.unlink()
+            removed += 1
+    files = list(OUT.glob("*.mp3"))
+    size = sum(f.stat().st_size for f in files)
+    print(
+        f"finished done={stats['done']} skip={stats['skip']} failed=0 "
+        f"files={len(files)} removed={removed} size={size/1024/1024:.1f}MB",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":
