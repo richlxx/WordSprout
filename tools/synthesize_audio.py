@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""预生成单词发音：edge-tts (en-GB-LibbyNeural) -> assets/audio/<md5>.mp3
+"""预生成单词与句型的发音：edge-tts (en-GB-LibbyNeural) -> assets/audio/<md5>.mp3
 
 用法（项目根目录）:
   uv venv .tools/tts/.venv
@@ -17,7 +17,9 @@ import edge_tts
 
 ROOT = Path(__file__).resolve().parents[1]
 WORDS = ROOT / "app/src/main/assets/words.json"
+SENTENCES = ROOT / "app/src/main/assets/sentences.json"
 OUT = ROOT / "app/src/main/assets/audio"
+PARTS = ROOT / ".tools/tts/parts"
 MANIFEST = ROOT / ".tools/tts/audio_manifest.json"
 VOICE = "en-GB-LibbyNeural"
 CONCURRENCY = 5
@@ -30,6 +32,29 @@ def normalize(text: str) -> str:
 
 def key_of(text: str) -> str:
     return hashlib.md5(normalize(text).encode("utf-8")).hexdigest()
+
+
+def clean_token(raw: str) -> str:
+    start, end = 0, len(raw)
+    while start < end and not (raw[start].isalnum() or raw[start] == "'"):
+        start += 1
+    while end > start and not (raw[end - 1].isalnum() or raw[end - 1] == "'"):
+        end -= 1
+    return raw[start:end].strip("'") or raw
+
+
+def collect_texts() -> list:
+    data = json.loads(WORDS.read_text(encoding="utf-8"))
+    texts = [w["w"] for book in data["books"] for w in book["words"]]
+    if SENTENCES.exists():
+        sentences = json.loads(SENTENCES.read_text(encoding="utf-8"))
+        for book in sentences["books"]:
+            for module in book["modules"]:
+                for item in module["sentences"]:
+                    en = item["en"]
+                    texts.append(en)
+                    texts.extend(clean_token(tok) for tok in en.split())
+    return texts
 
 
 def utterance(text: str) -> str:
@@ -50,7 +75,8 @@ async def synthesize(sem, text, stats):
     async with sem:
         for attempt in range(1, RETRIES + 1):
             try:
-                part = dst.with_suffix(".part")
+                part = PARTS / f"{key_of(text)}.part"
+                PARTS.mkdir(parents=True, exist_ok=True)
                 with open(part, "wb") as f:
                     async for chunk in edge_tts.Communicate(utterance(text), VOICE).stream():
                         if chunk["type"] == "audio":
@@ -76,8 +102,7 @@ async def synthesize(sem, text, stats):
 
 
 async def main():
-    data = json.loads(WORDS.read_text(encoding="utf-8"))
-    texts = [w["w"] for book in data["books"] for w in book["words"]]
+    texts = collect_texts()
     uniques = sorted(set(texts), key=lambda t: normalize(t))
     OUT.mkdir(parents=True, exist_ok=True)
     print(f"texts={len(texts)} unique={len(uniques)} voice={VOICE}", flush=True)

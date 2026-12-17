@@ -41,6 +41,22 @@ data class AppProgress(
     val streak: Int = 0,
     val lastStudyDay: Long = 0,
     val daily: DailyStat = DailyStat(),
+    val sentenceReads: Map<String, Int> = emptyMap(),
+)
+
+data class SentenceItem(
+    val en: String,
+    val zh: String,
+)
+
+data class SentenceModule(
+    val unit: String,
+    val sentences: List<SentenceItem>,
+)
+
+data class SentenceBook(
+    val id: String,
+    val modules: List<SentenceModule>,
 )
 
 data class StudyCard(

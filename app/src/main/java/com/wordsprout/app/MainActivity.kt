@@ -41,6 +41,7 @@ import androidx.navigation.compose.rememberNavController
 import com.wordsprout.app.ui.HandwritingScreen
 import com.wordsprout.app.ui.HomeScreen
 import com.wordsprout.app.ui.LibraryScreen
+import com.wordsprout.app.ui.SentenceScreen
 import com.wordsprout.app.ui.SettingsScreen
 import com.wordsprout.app.ui.StudyScreen
 import com.wordsprout.app.ui.theme.Cream
@@ -72,7 +73,7 @@ private fun AppRoot(vm: AppViewModel) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val route = backStackEntry?.destination?.route
     val wide = LocalConfiguration.current.screenWidthDp >= 840
-    val showNav = route == "home" || route == "handwriting" || route == "library" || route == "settings"
+    val showNav = route == "home" || route == "sentences" || route == "handwriting" || route == "library" || route == "settings"
 
     Scaffold(
         containerColor = Cream,
@@ -85,6 +86,13 @@ private fun AppRoot(vm: AppViewModel) {
                         onClick = { navigateTo(navController, "home") },
                         icon = { Icon(Icons.Filled.Home, contentDescription = null) },
                         label = { Text("今日") },
+                        colors = bottomItemColors(),
+                    )
+                    NavigationBarItem(
+                        selected = route == "sentences",
+                        onClick = { navigateTo(navController, "sentences") },
+                        icon = { Text("💬", fontSize = 17.sp) },
+                        label = { Text("句型") },
                         colors = bottomItemColors(),
                     )
                     NavigationBarItem(
@@ -136,6 +144,13 @@ private fun AppRoot(vm: AppViewModel) {
                         colors = railItemColors(),
                     )
                     NavigationRailItem(
+                        selected = route == "sentences",
+                        onClick = { navigateTo(navController, "sentences") },
+                        icon = { Text("💬", fontSize = 20.sp) },
+                        label = { Text("句型", fontSize = 12.sp) },
+                        colors = railItemColors(),
+                    )
+                    NavigationRailItem(
                         selected = route == "handwriting",
                         onClick = { navigateTo(navController, "handwriting") },
                         icon = { Icon(Icons.Filled.Edit, contentDescription = null) },
@@ -175,6 +190,7 @@ private fun AppRoot(vm: AppViewModel) {
                     )
                 }
                 composable("handwriting") { HandwritingScreen(vm) }
+                composable("sentences") { SentenceScreen(vm) }
                 composable("library") { LibraryScreen(vm) }
                 composable("settings") { SettingsScreen(vm) }
                 composable("study") {

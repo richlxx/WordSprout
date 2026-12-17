@@ -39,12 +39,15 @@ class ProgressStore(context: Context) {
             put("newTarget", p.daily.newTarget)
             put("reviewTarget", p.daily.reviewTarget)
         }
+        val sentenceReads = JSONObject()
+        p.sentenceReads.forEach { (key, count) -> sentenceReads.put(key, count) }
         return JSONObject().apply {
             put("records", records)
             put("settings", settings)
             put("streak", p.streak)
             put("lastStudyDay", p.lastStudyDay)
             put("daily", daily)
+            put("sentenceReads", sentenceReads)
         }
     }
 
@@ -77,12 +80,21 @@ class ProgressStore(context: Context) {
             newTarget = dailyObj?.optInt("newTarget", 0) ?: 0,
             reviewTarget = dailyObj?.optInt("reviewTarget", 0) ?: 0,
         )
+        val sentenceReads = mutableMapOf<String, Int>()
+        obj.optJSONObject("sentenceReads")?.let { readsObj ->
+            val keys = readsObj.keys()
+            while (keys.hasNext()) {
+                val key = keys.next()
+                sentenceReads[key] = readsObj.optInt(key, 0)
+            }
+        }
         return AppProgress(
             records = records,
             settings = settings,
             streak = obj.optInt("streak", 0),
             lastStudyDay = obj.optLong("lastStudyDay", 0),
             daily = daily,
+            sentenceReads = sentenceReads,
         )
     }
 

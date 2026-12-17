@@ -9,6 +9,7 @@ import com.wordsprout.app.audio.Speaker
 import com.wordsprout.app.data.AppProgress
 import com.wordsprout.app.data.DailyStat
 import com.wordsprout.app.data.ProgressStore
+import com.wordsprout.app.data.SentenceRepository
 import com.wordsprout.app.data.StudyCard
 import com.wordsprout.app.data.StudySession
 import com.wordsprout.app.data.TodayPlan
@@ -20,6 +21,7 @@ import java.time.LocalDate
 class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private val repo = WordRepository(app)
+    private val sentenceRepo = SentenceRepository(app)
     private val store = ProgressStore(app)
     private val speaker = Speaker(app)
 
@@ -30,6 +32,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     val books get() = repo.books
+    val sentenceBooks get() = sentenceRepo.books
     val totalWords get() = repo.totalWords
     val masteredCount: Int get() = progress.records.count { it.value.box >= MASTERED_BOX }
 
@@ -196,6 +199,33 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         )
     }
 
+    fun sentenceReads(bookId: String, unit: String, index: Int): Int =
+        progress.sentenceReads[sentenceKey(bookId, unit, index)] ?: 0
+
+    fun recordSentenceRead(bookId: String, unit: String, index: Int): Int {
+        val key = sentenceKey(bookId, unit, index)
+        val current = progress.sentenceReads[key] ?: 0
+        val next = (current + 1).coerceAtMost(SENTENCE_REPEAT)
+        if (next == current) return current
+        val t = today()
+        var streak = progress.streak
+        var lastDay = progress.lastStudyDay
+        if (lastDay != t) {
+            streak = if (lastDay == t - 1) streak + 1 else 1
+            lastDay = t
+        }
+        updateProgress(
+            progress.copy(
+                sentenceReads = progress.sentenceReads + (key to next),
+                streak = streak,
+                lastStudyDay = lastDay,
+            )
+        )
+        return next
+    }
+
+    private fun sentenceKey(bookId: String, unit: String, index: Int): String = "$bookId|$unit|$index"
+
     fun speak(text: String) = speaker.speak(text)
 
     fun setNewPerDay(count: Int) {
@@ -225,6 +255,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         const val MASTERED_BOX = 5
         const val MAX_BOX = MASTERED_BOX
         const val MAX_REVIEW = 24
+        const val SENTENCE_REPEAT = 10
         val INTERVALS = longArrayOf(0, 1, 2, 4, 7, 15, 30)
     }
 }
